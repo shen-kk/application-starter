@@ -1,0 +1,234 @@
+@import 'tailwindcss';
+@import '@kit/design/theme.css';
+.desktop-bar,
+.desktop-bar div,
+.desktop-bar span,
+.heading,
+.setting-row,
+.colors,
+.mode-title {
+  display: flex;
+  align-items: center;
+}
+.desktop-bar,
+.heading,
+.setting-row {
+  justify-content: space-between;
+}
+.desktop-bar {
+  height: 60px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  padding: 0 30px;
+  gap: 15px;
+}
+.desktop-bar div {
+  gap: 9px;
+  font-size: 19px;
+  min-width: 0;
+}
+.desktop-bar b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.desktop-bar span {
+  font-size: 13px;
+  color: var(--muted);
+  gap: 6px;
+  flex-shrink: 0;
+}
+.desktop-bar span svg {
+  color: var(--good);
+}
+.desktop-bar .failed,
+.desktop-bar .failed svg {
+  color: var(--bad);
+}
+.desktop-bar button {
+  color: var(--primary);
+}
+main {
+  max-width: 772px;
+  padding: 26px 26px 32px;
+  margin: 0 auto;
+}
+h1 {
+  font-weight: 650;
+  font-size: 24px;
+  letter-spacing: -0.5px;
+}
+h2 {
+  font-size: 1em;
+  font-weight: 600;
+  margin: 21px 2px 9px;
+}
+.settings-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  padding: 0 22px;
+  box-shadow: var(--shadow);
+}
+.mode-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  padding: 20px 0 14px;
+}
+.mini-window {
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  height: 83px;
+  border-radius: 9px;
+  background: #f1f4fa;
+  border: 1px solid #dbe1eb;
+  color: #c5cfe0;
+}
+.mini-window.dark {
+  background: #1c2639;
+  border-color: #33415b;
+  color: #43536d;
+}
+.mini-nav {
+  display: grid;
+  gap: 8px;
+  width: 30%;
+  padding: 14px 8px;
+  align-content: start;
+  background: white;
+  border-right: 1px solid #dbe1eb;
+}
+.mini-window:not(.light) .mini-nav {
+  background: #131a2a;
+  border-color: #33415b;
+  color: #43536d;
+}
+.mini-main {
+  flex: 1;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  padding: 13px;
+}
+.mini-window i {
+  border-radius: 4px;
+  background: currentColor;
+  height: 5px;
+}
+.mini-nav i:first-child {
+  background: var(--primary);
+}
+.mini-main i:first-child {
+  height: 7px;
+  width: 54%;
+}
+.mini-main i:nth-child(2) {
+  height: 19px;
+  background: #fff;
+}
+.dark .mini-main i:nth-child(2) {
+  background: #34425b;
+}
+.mini-main i:last-child {
+  width: 78%;
+}
+.mode-options button[aria-pressed='true'] .mini-window {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+.mode-options button:hover,
+.mode-options button[aria-pressed='true'] {
+  color: var(--primary);
+}
+.selected {
+  position: absolute;
+  bottom: 7px;
+  right: 7px;
+  background: var(--primary);
+  border-radius: 50%;
+  color: white;
+  display: grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+}
+.mode-title {
+  margin-top: 11px;
+  justify-content: center;
+  gap: 6px;
+  font-weight: 500;
+}
+.setting-row {
+  padding: 14px 0;
+  gap: 14px;
+}
+.setting-row + .setting-row,
+.mode-options + .setting-row {
+  border-top: 1px solid var(--line);
+}
+.setting-row > svg,
+.setting-copy p {
+  color: var(--muted);
+}
+.setting-copy {
+  flex: 1;
+}
+.setting-row b {
+  font-weight: 550;
+}
+.setting-copy p {
+  margin-top: 3px;
+  font-size: 0.9em;
+}
+.colors {
+  gap: 13px;
+}
+.colors button {
+  color: white;
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.colors button[aria-pressed='true'] {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+.compact .setting-row {
+  padding-block: 8px;
+}
+.compact .mode-options {
+  padding-block: 13px;
+}
+@media (max-width: 580px) {
+  .desktop-bar {
+    padding: 0 16px;
+  }
+  main {
+    padding: 20px 15px;
+  }
+  .settings-card {
+    padding-inline: 15px;
+  }
+  .mode-options {
+    gap: 12px;
+  }
+  .mini-window {
+    height: 62px;
+  }
+  .mini-nav {
+    padding: 12px 5px;
+  }
+  .mini-main {
+    padding: 9px;
+  }
+  .mode-title {
+    font-size: 13px;
+  }
+  .colors {
+    gap: 9px;
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "@kit/mobile",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {},
+  "dependencies": {
+    "@wot-ui/x": "2.5.1"
+  },
+  "devDependencies": {}
+}

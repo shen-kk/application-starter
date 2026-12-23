@@ -1,0 +1,20 @@
+{
+  "name": "应用模板",
+  "appid": "",
+  "versionName": "0.1.0",
+  "versionCode": "100",
+  "uni-app-x": {
+    "vapor": true,
+    "styleIsolationVersion": "2",
+    "vapor-default-script-lang": "ts"
+  },
+  "app-android": {},
+  "app-ios": {},
+  "mp-weixin": {
+    "appid": "",
+    "setting": {
+      "urlCheck": true
+    }
+  },
+  "vueVersion": "3"
+}

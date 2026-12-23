@@ -1,0 +1,24 @@
+{
+  "name": "@kit/pro",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {},
+  "dependencies": {
+    "@kit/design": "workspace:*",
+    "@kit/ui": "workspace:*",
+    "@kit/data": "workspace:*",
+    "vue": "^3.5.38",
+    "@lucide/vue": "^1.0.0",
+    "vxe-table": "^4.24.0",
+    "vxe-pc-ui": "^4.21.0",
+    "xe-utils": "^3.7.0"
+  },
+  "devDependencies": {},
+  "exports": {
+    ".": "./src/index.ts",
+    "./ListPage": "./src/ListPage.vue",
+    "./SchemaForm": "./src/SchemaForm.vue",
+    "./ListSearch": "./src/ListSearch.vue"
+  }
+}

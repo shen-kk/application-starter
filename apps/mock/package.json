@@ -1,0 +1,16 @@
+{
+  "name": "@kit/mock",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nitro dev --port 3001",
+    "build": "nitro build"
+  },
+  "dependencies": {
+    "nitropack": "^2.14.0",
+    "h3": "^1.15.0",
+    "@kit/data": "workspace:*"
+  },
+  "devDependencies": {}
+}

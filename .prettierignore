@@ -1,0 +1,13 @@
+**/dist
+**/*.lock
+**/target
+**/.vitepress/cache
+**/gen
+**/unpackage
+**/node_modules
+**/.astro
+**/.nitro
+**/.output
+**/.turbo
+pnpm-lock.yaml
+apps/mobile/brand.ts

@@ -1,0 +1,27 @@
+{
+  "name": "@kit/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 1420 --strictPort",
+    "build": "vite build",
+    "tauri": "tauri"
+  },
+  "dependencies": {
+    "@kit/design": "workspace:*",
+    "@kit/ui": "workspace:*",
+    "@lucide/vue": "^1.0.0",
+    "vue": "^3.5.38",
+    "@tauri-apps/api": "^2.0.0"
+  },
+  "devDependencies": {
+    "vite": "^8.2.0",
+    "@vitejs/plugin-vue": "^6.0.0",
+    "@tailwindcss/vite": "^4.3.0",
+    "tailwindcss": "^4.3.0",
+    "typescript": "^5.9.3",
+    "vue-tsc": "^3.3.0",
+    "@tauri-apps/cli": "^2.10.0"
+  }
+}

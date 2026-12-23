@@ -1,0 +1,41 @@
+<script setup lang="ts">
+import { ref, watch } from 'vue'
+import MobileSettings from '../../components/MobileSettings.uvue'
+import { defaults, decodeSettings, storageKey } from '../../settings'
+
+function readSettings() {
+  try {
+    return decodeSettings(uni.getStorageSync(storageKey) || '')
+  } catch {
+    return { ...defaults }
+  }
+}
+const settings = ref(readSettings())
+const failed = ref(false)
+watch(
+  settings,
+  (value) => {
+    try {
+      uni.setStorageSync(storageKey, JSON.stringify(value))
+      failed.value = false
+    } catch {
+      failed.value = true
+    }
+  },
+  { deep: true },
+)
+
+function reset() {
+  uni.showModal({
+    title: '恢复默认设置',
+    content: '将重置外观和界面显示偏好，其他本机数据会保留。',
+    confirmText: '确认恢复',
+    success(result) {
+      if (result.confirm) settings.value = { ...defaults }
+    },
+  })
+}
+</script>
+<template>
+  <MobileSettings v-model:settings="settings" :failed="failed" @reset="reset" />
+</template>

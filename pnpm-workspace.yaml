@@ -1,0 +1,13 @@
+packages:
+  - apps/*
+  - packages/*
+allowBuilds:
+  esbuild: true
+  sharp: true
+  vue-demi: true
+  '@parcel/watcher': false
+  unrs-resolver: false
+  core-js: false
+
+# Keep the installed pnpm when the pinned native build is unavailable (Intel macOS).
+pmOnFail: ignore

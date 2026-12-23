@@ -1,0 +1,17 @@
+{
+  "name": "应用模板",
+  "primary": "#3264ed",
+  "adminTitle": "管理后台",
+  "desktopTitle": "系统设置",
+  "apps": [
+    "admin",
+    "website",
+    "desktop",
+    "mobile",
+    "mock",
+    "docs"
+  ],
+  "plugins": {
+    "exportCsv": true
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "@kit/docs",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vitepress dev --port 5174",
+    "build": "vitepress build"
+  },
+  "dependencies": {
+    "vitepress": "1.6.4",
+    "vue": "^3.5.38",
+    "@kit/ui": "workspace:*",
+    "@kit/design": "workspace:*",
+    "@kit/pro": "workspace:*",
+    "@kit/data": "workspace:*"
+  },
+  "devDependencies": {}
+}

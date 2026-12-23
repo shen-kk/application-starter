@@ -1,0 +1,46 @@
+:root {
+  --vp-c-brand-1: #295de4;
+  --vp-c-brand-2: #3264ed;
+  --vp-c-brand-3: #3264ed;
+  --vp-sidebar-width: 260px;
+}
+.dark {
+  --vp-c-brand-1: #8aaaff;
+}
+.vp-doc table {
+  width: 100%;
+  font-size: 14px;
+}
+.vp-doc td {
+  vertical-align: top;
+}
+.vp-doc th {
+  white-space: nowrap;
+}
+.vp-doc .component-catalog {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+}
+.vp-doc .component-catalog a {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--vp-c-text-1);
+}
+.vp-doc .component-catalog a:hover {
+  border-color: var(--vp-c-brand-1);
+  background: var(--vp-c-bg-soft);
+}
+.component-catalog span {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--vp-c-text-2);
+}
+.VPDoc .content-container {
+  max-width: 860px !important;
+}

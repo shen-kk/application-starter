@@ -1,0 +1,25 @@
+---
+import {brand} from '@kit/design'
+import Preview from '../Preview.vue'
+import '../style.css'
+const docs=import.meta.env.PUBLIC_DOCS_URL||(brand.apps.includes('docs')?'http://localhost:5174':'')
+const admin=import.meta.env.PUBLIC_ADMIN_URL||(brand.apps.includes('admin')?'http://localhost:5173':'')
+---
+<!doctype html>
+<html lang="zh-CN" style={'--primary:'+brand.primary}>
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width"/><title>{brand.name} · 多端应用开发模板</title><meta name="description" content="从统一设计到可复用页面，为官网、后台、桌面和移动应用提供开发起点。"/></head>
+<body>
+<header class="flex items-center justify-between">
+<div class="flex items-center gap-2 font-bold text-2xl">{brand.name}</div>
+<nav class="flex items-center gap-7">{docs && <a href={docs}>开发文档</a>}{admin && <a href={admin}>进入控制台 ↗</a>}</nav>
+</header>
+<main>
+<section><div class="kicker"><i></i> 多端应用开发模板</div>
+<h1>一次设计，<br/><span>多端如一。</span></h1>
+<p>从产品官网到管理后台，从桌面工具到移动应用。用统一的设计规范和可复用的页面组件，搭建你的下一个产品。</p>
+<div class="flex gap-3">{!admin && !docs && <a class="start" href="#preview">查看示例 ↓</a>}{admin && <a class="start" href={admin}>体验后台　→</a>}{docs && <a class="docs" href={docs}>查看文档</a>}</div>
+</section>
+<div id="preview"><Preview client:visible/></div>
+</main>
+<footer>{['产品官网 / Astro','管理后台 / Vue 3','桌面应用 / Tauri 2','移动应用 / uni-app x'].map(s=><span>{s}</span>)}</footer>
+</body></html>

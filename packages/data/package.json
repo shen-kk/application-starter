@@ -1,0 +1,10 @@
+{
+  "name": "@kit/data",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {},
+  "dependencies": {},
+  "devDependencies": {},
+  "exports": "./src/index.ts"
+}

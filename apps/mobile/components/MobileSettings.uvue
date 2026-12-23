@@ -1,0 +1,114 @@
+<script setup lang="ts">
+import { primary } from '../brand'
+import { options, type Settings } from '../settings'
+const props = defineProps<{ failed: boolean; settings: Settings }>()
+const emit = defineEmits<{ reset: []; 'update:settings': [value: Settings] }>()
+function change(key: keyof Settings, value: boolean | string | number) {
+  const next = { ...props.settings }
+  next[key] = value === true
+  emit('update:settings', next)
+}
+</script>
+<template>
+  <wd-config-provider
+    :theme="settings.dark ? 'dark' : 'light'"
+    :theme-vars="{ primary6: primary }"
+    custom-style="flex:1;"
+  >
+    <scroll-view
+      direction="vertical"
+      scroll-y
+      class="page"
+      :style="{ backgroundColor: settings.dark ? '#10141e' : '#f4f6fa' }"
+    >
+      <view class="body">
+        <text class="title" :style="{ color: settings.dark ? '#edf2fc' : '#1b263b' }"
+          >界面偏好</text
+        >
+        <text class="caption" :style="{ color: settings.dark ? '#afbbcd' : '#63718a' }"
+          >{{ failed ? '保存失败，请检查本机存储' : '自动保存至本机' }}</text
+        >
+        <view class="card" :style="{ backgroundColor: settings.dark ? '#191f2c' : '#ffffff' }">
+          <view
+            v-for="(option, index) in options"
+            :key="option.key"
+            class="setting-row"
+            :style="{
+              paddingTop: settings.compact ? '10px' : '18px',
+              paddingBottom: settings.compact ? '10px' : '18px',
+              borderTopWidth: index === 0 ? '0px' : '1px',
+              borderTopColor: settings.dark ? '#2c3546' : '#e6eaf1',
+            }"
+          >
+            <view class="copy">
+              <text
+                :style="{
+                  fontSize: settings.large ? '19px' : '16px',
+                  color: settings.dark ? '#edf2fc' : '#1b263b',
+                }"
+                >{{ option.label }}</text
+              >
+              <text
+                v-if="settings.hints"
+                class="hint"
+                :style="{
+                  fontSize: settings.large ? '15px' : '13px',
+                  color: settings.dark ? '#afbbcd' : '#63718a',
+                }"
+                >{{ option.hint }}</text
+              >
+            </view>
+            <wd-switch
+              :model-value="settings[option.key]"
+              :active-color="primary"
+              @update:model-value="change(option.key, $event)"
+            />
+          </view>
+        </view>
+        <wd-button text="恢复默认设置" variant="plain" block @click="$emit('reset')" />
+      </view>
+    </scroll-view>
+  </wd-config-provider>
+</template>
+<style>
+.page {
+  flex: 1;
+}
+.body {
+  display: flex;
+  flex-direction: column;
+  padding: 24px 16px 40px;
+}
+.title {
+  font-weight: bold;
+  font-size: 26px;
+}
+.caption {
+  font-size: 13px;
+  margin-top: 8px;
+  margin-bottom: 20px;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  padding: 0 16px;
+  margin-bottom: 22px;
+}
+.setting-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  border-top-style: solid;
+}
+.copy {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  margin-right: 12px;
+}
+.hint {
+  margin-top: 5px;
+}
+</style>

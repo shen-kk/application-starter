@@ -1,0 +1,10 @@
+<script setup lang="ts">
+import { onLaunch } from '@dcloudio/uni-app'
+import { name } from './brand'
+onLaunch(() => console.info(name, '启动'))
+</script>
+<style>
+page {
+  background-color: #f4f6fa;
+}
+</style>

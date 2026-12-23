@@ -1,0 +1,41 @@
+{
+  "name": "application-starter",
+  "private": true,
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=24.14"
+  },
+  "scripts": {
+    "dev": "pnpm dev:admin",
+    "dev:all": "pnpm --filter \"./apps/*\" --parallel --if-present run dev",
+    "build": "turbo run build",
+    "typecheck": "vue-tsc --noEmit",
+    "check": "pnpm typecheck && node scripts/check.mjs && node --test tests/*.test.mjs",
+    "test": "playwright test",
+    "generate:page": "node scripts/generate.mjs",
+    "brand:sync": "node scripts/brand.mjs",
+    "dev:desktop": "pnpm --filter @kit/desktop tauri dev",
+    "build:desktop": "pnpm --filter @kit/desktop tauri build",
+    "dev:desktop-web": "pnpm --filter @kit/desktop dev",
+    "dev:admin": "pnpm --filter @kit/admin dev",
+    "build:admin": "pnpm --filter @kit/admin build",
+    "dev:website": "pnpm --filter @kit/website dev",
+    "build:website": "pnpm --filter @kit/website build",
+    "dev:mock": "pnpm --filter @kit/mock dev",
+    "build:mock": "pnpm --filter @kit/mock build",
+    "dev:docs": "pnpm --filter @kit/docs dev",
+    "build:docs": "pnpm --filter @kit/docs build",
+    "create:project": "node scripts/create.mjs",
+    "test:production": "pnpm build && playwright test --config playwright.production.ts"
+  },
+  "devDependencies": {
+    "turbo": "^2.10.0",
+    "typescript": "^5.9.3",
+    "vue-tsc": "^3.3.0",
+    "vue": "^3.5.38",
+    "@types/node": "^24.0.0",
+    "@playwright/test": "^1.60.0",
+    "@vue/compiler-sfc": "^3.5.38",
+    "prettier": "^3.6.0"
+  }
+}

@@ -1,0 +1,118 @@
+.ant-btn.ant-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-shadow: none;
+}
+.ant-btn svg + span {
+  margin: 0;
+}
+.kit-modal.ant-modal {
+  max-width: calc(100vw - 28px);
+  padding-bottom: 0;
+}
+.kit-modal .ant-modal-content {
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  color: var(--ink);
+  background: var(--surface);
+  box-shadow: 0 14px 60px #0b173433;
+}
+.kit-modal .ant-modal-header {
+  padding: 16px 22px;
+  margin: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+}
+.kit-modal .ant-modal-title {
+  font-size: 1.16em;
+  color: var(--ink);
+  padding-right: 28px;
+}
+.kit-modal .ant-modal-close {
+  top: 13px;
+  right: 16px;
+  color: var(--muted);
+}
+.kit-modal .ant-modal-body {
+  padding: 22px;
+  max-height: calc(100dvh - 176px);
+  overflow: auto;
+}
+.kit-modal .ant-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 14px 22px;
+  border-top: 1px solid var(--line);
+  margin: 0;
+}
+.kit-modal .ant-modal-footer .ant-btn {
+  min-width: 74px;
+  margin: 0;
+}
+.kit-modal.ant-modal .ant-modal-footer .ant-btn + .ant-btn {
+  margin-inline-start: 0;
+}
+.kit-confirm {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 2px 0;
+  overflow-wrap: anywhere;
+}
+.kit-confirm > span {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  background: color-mix(in srgb, var(--bad) 10%, transparent);
+  color: var(--bad);
+  border-radius: 50%;
+}
+.kit-confirm b {
+  font-size: 1.05em;
+  font-weight: 550;
+}
+.kit-confirm p {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 0.94em;
+}
+.kit-error {
+  margin-top: 12px;
+  background: color-mix(in srgb, var(--bad) 8%, transparent);
+  padding: 10px;
+  color: var(--bad);
+  border-radius: 6px;
+}
+@media (max-width: 520px) {
+  .kit-modal .ant-modal-header,
+  .kit-modal .ant-modal-footer,
+  .kit-modal .ant-modal-body {
+    padding-inline: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion='off']) :is(.kit-upload, .kit-editor, .kit-preview) :is(button, a),
+  :root:not([data-motion='off']) .kit-copy {
+    transition:
+      background-color 220ms ease-out,
+      color 220ms ease-out,
+      border-color 220ms ease-out;
+  }
+}
+.kit-upload small,
+.kit-editor .status,
+.kit-editor .body > span {
+  color: var(--muted);
+}
+:root:not([data-mode='dark']) :is(.kit-upload, .kit-modal, .access) :is(.problem, [role='alert']) {
+  color: #b32a3b;
+}

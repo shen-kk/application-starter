@@ -1,0 +1,28 @@
+{
+  "$schema": "https://turborepo.dev/schema.json",
+  "globalDependencies": [
+    "project.config.json"
+  ],
+  "tasks": {
+    "build": {
+      "dependsOn": [
+        "^build"
+      ],
+      "outputs": [
+        "dist/**",
+        ".output/**",
+        ".vitepress/dist/**"
+      ],
+      "env": [
+        "VITE_API_BASE",
+        "PUBLIC_ADMIN_URL",
+        "PUBLIC_DOCS_URL",
+        "VITE_DOCS_URL"
+      ],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        ".env*"
+      ]
+    }
+  }
+}
