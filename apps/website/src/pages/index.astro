@@ -19,6 +19,7 @@ const admin=import.meta.env.PUBLIC_ADMIN_URL||(brand.apps.includes('admin')?'htt
 <h1>一次设计，<br/><span>多端如一。</span></h1>
 <p>从产品官网到管理后台，从桌面工具到移动应用。用统一的设计规范和可复用的页面组件，搭建你的下一个产品。</p>
 <div class="flex gap-3">{!admin && !docs && <a class="start" href="#preview">查看示例 ↓</a>}{admin && <a class="start" href={admin}>体验后台　→</a>}{docs && <a class="docs" href={docs}>查看文档</a>}</div>
+ {import.meta.env.PUBLIC_BUILDER_URL && <div class="tools"><a href={import.meta.env.PUBLIC_BUILDER_URL}>创建项目 ↗</a><a href="https://github.com/shen-kk/Kivo">GitHub ↗</a></div>}
 </section>
 <div id="preview"><Preview client:visible/></div>
 </main>

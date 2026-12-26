@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="460" viewBox="0 0 840 460">
+<rect width="840" height="460" rx="20" fill="#f4f6fa"/>
+<g font-family="Inter, sans-serif" fill="#1b263b">
+<text x="40" y="54" font-size="25" font-weight="700">Kivo   /   Components</text>
+<g id="Buttons" transform="translate(40 90)">
+<rect width="124" height="40" rx="8" fill="#3264ed"/><rect x="144" width="124" height="40" rx="8" fill="#fff" stroke="#e6eaf1"/><rect x="288" width="124" height="40" rx="8" fill="#e6eaf1"/>
+<g text-anchor="middle" font-size="14"><text x="62" y="25" fill="#fff">Confirm</text><text x="206" y="25">Cancel</text><text x="350" y="25" fill="#63718a">Disabled</text></g></g>
+<g id="Search" transform="translate(40 160)"><rect width="760" height="72" rx="12" fill="white"/><rect x="18" y="16" width="565" height="40" rx="8" fill="white" stroke="#3264ed"/><text x="32" y="41" font-size="14" fill="#63718a">Search projects</text><rect x="618" y="16" width="124" height="40" rx="8" fill="#3264ed"/><text x="680" y="41" text-anchor="middle" font-size="14" fill="white">Search</text></g>
+<g id="DataTable" transform="translate(40 250)" font-size="14"><rect width="760" height="174" rx="12" fill="#fff"/><path d="M16 50H744M16 112H744" stroke="#e6eaf1"/><g font-weight="600"><text x="22" y="31">Project</text><text x="410" y="31">Status</text><text x="654" y="31">Actions</text></g><text x="22" y="86">Kivo Admin</text><text x="22" y="147">Kivo Desktop</text><g fill="#138461"><text x="410" y="86">Active</text><text x="410" y="147">Active</text></g><g fill="#3264ed"><text x="654" y="86">Edit</text><text x="654" y="147">Edit</text></g></g></g></svg>

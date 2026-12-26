@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t, english, switchLanguage } from './locale'
 import { computed, onUnmounted, ref } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { ArrowRight, Eye, EyeOff, LockKeyhole, UserRound } from '@lucide/vue'
@@ -64,7 +65,9 @@ function login() {
   if (!user || password.value !== '123456') {
     clearPeek()
     error.value =
-      !account.value.trim() || !password.value ? '请输入账号和密码' : '账号或密码错误，请重新输入'
+      !account.value.trim() || !password.value
+        ? t('请输入账号和密码')
+        : t('账号或密码错误，请重新输入')
     startled.value = true
     clearTimeout(errorTimer)
     errorTimer = window.setTimeout(() => (startled.value = false), 900)
@@ -98,18 +101,21 @@ onUnmounted(() => {
         <div class="context">
           <Logo />{{ brand.name === '应用模板' ? brand.adminTitle : brand.name }}
         </div>
-        <h1>登录工作空间</h1>
-        <label for="account">账号</label>
+        <button type="button" class="language" aria-label="中文 / English" @click="switchLanguage">
+          {{ english ? '中文' : 'EN' }}
+        </button>
+        <h1>{{ t('登录工作空间') }}</h1>
+        <label for="account">{{ t('账号') }}</label>
         <Input
           id="account"
           size="large"
           v-model:value="account"
           autocomplete="username"
-          placeholder="请输入账号"
+          :placeholder="t('请输入账号')"
           @input="error = ''"
           ><template #prefix><UserRound :size="17" /></template
         ></Input>
-        <label for="password">密码</label>
+        <label for="password">{{ t('密码') }}</label>
         <Input
           id="password"
           autocomplete="current-password"
@@ -122,14 +128,14 @@ onUnmounted(() => {
           @update:value="typePassword"
           @focus="focusPassword"
           @blur="blur"
-          placeholder="请输入密码"
+          :placeholder="t('请输入密码')"
         >
           <template #prefix><LockKeyhole :size="17" /></template>
           <template #suffix>
             <button
               class="show"
               type="button"
-              :aria-label="revealed ? '隐藏密码' : '显示密码'"
+              :aria-label="revealed ? t('隐藏密码') : t('显示密码')"
               @mousedown.prevent
               @click="togglePassword"
             >
@@ -138,12 +144,23 @@ onUnmounted(() => {
           </template>
         </Input>
         <small id="password-tip" :class="{ error }" aria-live="polite">{{ error }}</small>
-        <Button html-type="submit" type="primary" block>登录<ArrowRight :size="17" /></Button>
+        <Button html-type="submit" type="primary" block
+          >{{ t('登录') }}<ArrowRight :size="17"
+        /></Button>
       </form>
     </main>
   </div>
 </template>
 <style scoped>
+.language {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  color: var(--ink);
+  padding: 8px;
+  cursor: pointer;
+  z-index: 2;
+}
 .login {
   display: grid;
   grid-template-columns: 52% minmax(0, 1fr);

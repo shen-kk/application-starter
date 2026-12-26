@@ -1,4 +1,10 @@
 # Kivo · 多端应用模板
+[官网](https://shen-kk.github.io/Kivo/) · [在线体验](https://shen-kk.github.io/Kivo/admin/overview/?preview=1) · [创建项目](https://shen-kk.github.io/Kivo/create/) · [在线文档](https://shen-kk.github.io/Kivo/docs/) · [AI 开发与升级](apps/docs/toolkit.md)
+
+```sh
+npm exec --yes --package=https://shen-kk.github.io/Kivo/create/create-kivo-0.1.0.tgz -- create-kivo
+```
+
 
 小象助手名为 Kiki，可通过 `mascotName` 修改。默认名称为 `Kivo`，可在 `project.config.json` 中修改，随后执行 `pnpm brand:sync`。桌面端使用[可折叠侧栏](docs/screenshots/desktop.png)。桌面和手机 App 保留[本地微应用](apps/docs/platforms.md#本地微应用)接入能力，默认清单为空。修改 micro-apps 清单和页面后运行 `pnpm micro:sync`。仓库使用 pnpm Workspace 管理各端及共享源码，Turborepo 负责构建缓存。
 

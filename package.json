@@ -27,16 +27,23 @@
     "dev:docs": "pnpm --filter @kit/docs dev",
     "build:docs": "pnpm --filter @kit/docs build",
     "create:project": "node scripts/create.mjs",
-    "test:production": "pnpm build && playwright test --config playwright.production.ts"
+    "test:production": "pnpm build && playwright test --config playwright.production.ts",
+    "cli": "node scripts/cli.mjs",
+    "plugins": "node scripts/toolkit.mjs plugins",
+    "upgrade:check": "node scripts/toolkit.mjs upgrade",
+    "upgrade:apply": "node scripts/toolkit.mjs apply",
+    "site": "node scripts/site.mjs",
+    "pack:cli": "node scripts/pack.mjs"
   },
   "devDependencies": {
+    "@playwright/test": "^1.60.0",
+    "@types/node": "^24.0.0",
+    "@vue/compiler-sfc": "^3.5.38",
+    "fflate": "0.8.4",
+    "prettier": "^3.6.0",
     "turbo": "^2.10.0",
     "typescript": "^5.9.3",
-    "vue-tsc": "^3.3.0",
     "vue": "^3.5.38",
-    "@types/node": "^24.0.0",
-    "@playwright/test": "^1.60.0",
-    "@vue/compiler-sfc": "^3.5.38",
-    "prettier": "^3.6.0"
+    "vue-tsc": "^3.3.0"
   }
 }

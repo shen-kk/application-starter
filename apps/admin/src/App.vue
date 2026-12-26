@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t, english, switchLanguage } from './locale'
 import {
   provide,
   nextTick,
@@ -72,13 +73,13 @@ const route = useRoute(),
   router = useRouter()
 const profile = computed(() => identity.value ?? profiles[0])
 const links = computed(() => [
-  { key: 'overview', title: '工作台', icon: LayoutDashboard },
+  { key: 'overview', title: t('工作台'), icon: LayoutDashboard },
   ...visibleMenus.value.map((p) => ({
     key: p.key,
-    title: p.title,
+    title: demoFor(p.key)?.title === p.title ? t(p.title) : p.title,
     icon: demoFor(p.key)?.icon ?? Table2,
   })),
-  ...(admin.value ? [{ key: 'access', title: '菜单与权限', icon: ShieldCheck }] : []),
+  ...(admin.value ? [{ key: 'access', title: t('菜单与权限'), icon: ShieldCheck }] : []),
 ])
 const isList = computed(() =>
   visibleMenus.value.some((p) => !demoFor(p.key) && '/' + p.key === route.path),
@@ -92,7 +93,7 @@ const groups = computed(() =>
   [
     {
       key: 'pages',
-      title: '应用页面',
+      title: t('应用页面'),
       icon: FolderOpen,
       items: links.value.filter(
         (n) => n.key !== 'overview' && n.key !== 'access' && !demoFor(n.key),
@@ -100,13 +101,13 @@ const groups = computed(() =>
     },
     {
       key: 'examples',
-      title: '组件演示',
+      title: t('组件演示'),
       icon: Blocks,
       items: links.value.filter((n) => demoFor(n.key)),
     },
     {
       key: 'system',
-      title: '系统管理',
+      title: t('系统管理'),
       icon: Settings2,
       items: links.value.filter((n) => n.key === 'access'),
     },
@@ -283,8 +284,8 @@ const docs =
           ><Logo /><span>{{ appName }}</span></RouterLink
         >
         <nav aria-label="主导航">
-          <RouterLink to="/overview" title="工作台" @click="mobile = false"
-            ><LayoutDashboard /><span>工作台</span></RouterLink
+          <RouterLink to="/overview" :title="t('工作台')" @click="mobile = false"
+            ><LayoutDashboard /><span>{{ t('工作台') }}</span></RouterLink
           >
           <div v-for="g in groups" :key="g.key" class="nav-group">
             <button
@@ -306,11 +307,11 @@ const docs =
                 ><component :is="n.icon" /><span>{{ n.title }}</span></RouterLink
               >
               <template v-if="g.key === 'system'">
-                <button @click="showSettings" title="偏好设置">
-                  <SlidersHorizontal /><span>偏好设置</span>
+                <button @click="showSettings" :title="t('偏好设置')">
+                  <SlidersHorizontal /><span>{{ t('偏好设置') }}</span>
                 </button>
-                <a v-if="docs" :href="docs" target="_blank" title="开发文档" rel="noopener"
-                  ><BookOpen /><span>开发文档</span></a
+                <a v-if="docs" :href="docs" target="_blank" :title="t('开发文档')" rel="noopener"
+                  ><BookOpen /><span>{{ t('开发文档') }}</span></a
                 >
               </template>
             </div>
@@ -326,7 +327,7 @@ const docs =
           >
             <template #content>
               <button class="role-option logout" @click="signOut">
-                <LogOut :size="15" />退出登录
+                <LogOut :size="15" />{{ t('退出登录') }}
               </button>
             </template>
             <button class="identity" title="账户信息">
@@ -353,23 +354,33 @@ const docs =
               current.key === 'overview'
                 ? '首页'
                 : current.key === 'access'
-                  ? '系统管理'
+                  ? t('系统管理')
                   : demoFor(current.key)
-                    ? '组件演示'
-                    : '应用页面'
+                    ? t('组件演示')
+                    : t('应用页面')
             }}</span><ChevronRight class="crumb" :size="14" /><span>{{ current.title }}</span>
           </div>
           <div class="flex items-center gap-2">
-            <button class="quick" title="搜索页面" @click="showQuick">
-              <Search :size="15" /><span>搜索页面</span><kbd>⌘ K</kbd>
+            <button class="quick" :title="t('搜索页面')" @click="showQuick">
+              <Search :size="15" /><span>{{ t('搜索页面') }}</span
+              ><kbd>⌘ K</kbd>
             </button>
-            <button title="切换主题" class="square" @click="prefs.mode = dark ? 'light' : 'dark'">
+            <button class="square" aria-label="中文 / English" @click="switchLanguage">
+              {{ english ? '中' : 'EN' }}
+            </button>
+            <button
+              :title="t('切换主题')"
+              class="square"
+              @click="prefs.mode = dark ? 'light' : 'dark'"
+            >
               <Sun v-if="dark" /><Moon v-else />
             </button>
-            <button title="切换全屏" class="square screen" @click="toggleFull">
+            <button :title="t('切换全屏')" class="square screen" @click="toggleFull">
               <Minimize v-if="fullscreen" /><Maximize v-else />
             </button>
-            <button title="配置外观" class="square" @click="settings = true"><Settings2 /></button>
+            <button :title="t('配置外观')" class="square" @click="settings = true">
+              <Settings2 />
+            </button>
           </div>
         </header>
         <div class="tabs" ref="tabBar" v-if="prefs.tabs">
@@ -429,7 +440,7 @@ const docs =
             allow-clear
             :bordered="false"
             placeholder="输入页面名称或路径"
-            aria-label="搜索页面"
+            :aria-label="t('搜索页面')"
             aria-controls="finder-list"
             role="combobox"
             aria-expanded="true"

@@ -14,5 +14,12 @@
   ],
   "plugins": {
     "exportCsv": true
+  },
+  "features": {
+    "examples": true,
+    "assistant": true,
+    "editor": true,
+    "upload": true,
+    "excel": true
   }
 }

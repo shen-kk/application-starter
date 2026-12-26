@@ -1,5 +1,6 @@
 import { PanelsTopLeft, ListChecks, Files, Table2, Blocks } from '@lucide/vue'
-export const catalog = [
+import { brand } from '@kit/design'
+const groups = [
   {
     key: 'demo-basic',
     title: '基础与反馈',
@@ -36,5 +37,17 @@ export const catalog = [
     examples: { table: '数据表格', search: '搜索筛选', excel: 'Excel 导入导出' },
   },
 ]
+const enabled = brand.features
+export const catalog = enabled.examples
+  ? groups.map((group) => ({
+      ...group,
+      examples: Object.fromEntries(
+        Object.entries(group.examples).filter(
+          ([key]) =>
+            !['editor', 'upload', 'excel'].includes(key) || enabled[key as keyof typeof enabled],
+        ),
+      ),
+    }))
+  : []
 export const demoFor = (key: string) => catalog.find((item) => item.key === key)
 export { Blocks }

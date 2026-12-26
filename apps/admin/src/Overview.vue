@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { computed } from 'vue'
+import { t, english } from './locale'
 import {
   CalendarDays,
   ShieldCheck,
@@ -22,64 +24,66 @@ const modes = [
 import Scene from './Scene.vue'
 defineProps<{ docs: string }>()
 defineEmits(['settings', 'search'])
-const date = new Intl.DateTimeFormat('zh-CN', {
-  month: 'long',
-  day: 'numeric',
-  weekday: 'long',
-}).format(new Date())
+const date = computed(() =>
+  new Intl.DateTimeFormat(english.value ? 'en' : 'zh-CN', {
+    month: 'long',
+    day: 'numeric',
+    weekday: 'long',
+  }).format(new Date()),
+)
 </script>
 <template>
   <div class="dashboard">
     <section class="welcome">
       <div>
         <p><CalendarDays :size="16" />{{ date }}</p>
-        <h1>欢迎回来，{{ identity?.name }}</h1>
+        <h1>{{ english ? 'Welcome, ' : '欢迎回来，' }}{{ identity?.name }}</h1>
         <span>{{ identity?.role }}</span>
       </div>
       <div class="art"><Scene compact /></div>
     </section>
-    <h2>快捷入口</h2>
+    <h2>{{ t('快捷入口') }}</h2>
     <div class="actions">
       <RouterLink v-if="admin" to="/access"
         ><ShieldCheck />
         <div>
-          菜单与权限
-          <p>配置导航和角色授权</p>
+          {{ t('菜单与权限') }}
+          <p>{{ t('配置导航和角色授权') }}</p>
         </div>
         <ArrowUpRight
       /></RouterLink>
       <button @click="$emit('settings')">
         <SlidersHorizontal />
         <div>
-          偏好设置
-          <p>主题、布局与显示方式</p>
+          {{ t('偏好设置') }}
+          <p>{{ t('主题、布局与显示方式') }}</p>
         </div>
         <ArrowUpRight />
       </button>
       <button @click="$emit('search')">
         <Search />
         <div>
-          搜索页面
-          <p>按名称或路径查找</p>
+          {{ t('搜索页面') }}
+          <p>{{ t('按名称或路径查找') }}</p>
         </div>
         <ArrowUpRight />
       </button>
       <a v-if="docs" :href="docs" target="_blank" rel="noopener"
         ><BookOpen />
         <div>
-          开发文档
-          <p>组件用法和开发指南</p>
+          {{ t('开发文档') }}
+          <p>{{ t('组件用法和开发指南') }}</p>
         </div>
         <ArrowUpRight
       /></a>
     </div>
     <template v-if="visibleMenus.length">
-      <h2>{{ visibleMenus.every((item) => demoFor(item.key)) ? '组件演示' : '应用页面' }}</h2>
+      <h2>{{ visibleMenus.every((item) => demoFor(item.key)) ? t('组件演示') : t('应用页面') }}</h2>
       <div class="actions">
         <RouterLink v-for="item in visibleMenus" :key="item.key" :to="'/' + item.key"
           ><component :is="demoFor(item.key)?.icon ?? Table2" />
           <div>
-            {{ item.title }}
+            {{ t(item.title) }}
             <p v-if="demoFor(item.key)">
               {{ Object.values(demoFor(item.key)!.examples).slice(0, 2).join('、') }}
             </p>
@@ -90,12 +94,12 @@ const date = new Intl.DateTimeFormat('zh-CN', {
     </template>
     <section class="appearance">
       <div class="appearance-title">
-        <h2>工作台外观</h2>
-        <button @click="$emit('settings')">更多设置 <ArrowUpRight :size="15" /></button>
+        <h2>{{ t('工作台外观') }}</h2>
+        <button @click="$emit('settings')">{{ t('更多设置') }} <ArrowUpRight :size="15" /></button>
       </div>
       <div class="controls">
         <div>
-          <h3>外观模式</h3>
+          <h3>{{ t('外观模式') }}</h3>
           <div class="modes">
             <button
               v-for="item in modes"
@@ -103,12 +107,12 @@ const date = new Intl.DateTimeFormat('zh-CN', {
               :aria-pressed="prefs.mode === item.key"
               @click="prefs.mode = item.key"
             >
-              <component :is="item.icon" :size="16" />{{ item.label }}
+              <component :is="item.icon" :size="16" />{{ t(item.label) }}
             </button>
           </div>
         </div>
         <div>
-          <h3>主题色</h3>
+          <h3>{{ t('主题色') }}</h3>
           <div class="colors">
             <button
               v-for="(color, i) in palette"
@@ -123,7 +127,7 @@ const date = new Intl.DateTimeFormat('zh-CN', {
           </div>
         </div>
         <div class="layouts">
-          <h3>导航布局</h3>
+          <h3>{{ t('导航布局') }}</h3>
           <div class="modes">
             <button
               v-for="(label, key) in { side: '侧边', top: '顶部' }"
@@ -131,7 +135,7 @@ const date = new Intl.DateTimeFormat('zh-CN', {
               :aria-pressed="prefs.layout === key"
               @click="prefs.layout = key"
             >
-              <i :class="key" />{{ label }}
+              <i :class="key" />{{ t(label) }}
             </button>
           </div>
         </div>

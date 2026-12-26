@@ -1,0 +1,5 @@
+---
+description: Kivo 多端项目规范
+alwaysApply: true
+---
+遵循 AGENTS.md 和 project.config.json。新增页面、表单、接口、组件、模块前，先读 skills/create-对应英文名/SKILL.md。列表通过 pnpm generate:page 生成，业务配置不写样式。未选平台不安装运行时依赖。

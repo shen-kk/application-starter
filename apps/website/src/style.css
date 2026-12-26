@@ -104,3 +104,5 @@ footer {
     font-size: 12px;
   }
 }
+
+.tools {display:flex;gap:24px;margin-top:22px;font-size:14px;color:#365886}

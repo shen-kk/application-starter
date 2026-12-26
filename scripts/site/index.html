@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>创建项目 · Kivo</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font: 15px/1.55 system-ui;
+        margin: 0;
+        color: #172944;
+        background: #f5f7fc;
+      }
+      main,
+      header {
+        max-width: 960px;
+        margin: auto;
+        padding: 24px;
+      }
+      header,
+      nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+      a {
+        color: #345ac0;
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      strong {
+        font-size: 22px;
+      }
+      h1 {
+        font-size: 32px;
+        margin: 0 0 6px;
+      }
+      p {
+        margin: 0 0 22px;
+        color: #596985;
+      }
+      form {
+        display: grid;
+        grid-template-columns: 1.55fr 1fr;
+        gap: 18px;
+        align-items: start;
+      }
+      section,
+      aside {
+        background: white;
+        border: 1px solid #e0e6f2;
+        border-radius: 18px;
+        padding: 24px;
+      }
+      label {
+        display: flex;
+        gap: 9px;
+        align-items: center;
+        cursor: pointer;
+      }
+      fieldset {
+        margin: 20px 0 0;
+        padding: 0;
+        border: none;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      legend {
+        font-weight: 650;
+        margin-bottom: 10px;
+      }
+      fieldset label {
+        padding: 10px;
+        border: 1px solid #dce3ef;
+        border-radius: 9px;
+      }
+      label:has(:checked) {
+        background: #f1f5ff;
+        border-color: #a2b8fa;
+        color: #244dbd;
+      }
+      input {
+        accent-color: #3264ed;
+        font: inherit;
+        min-width: 0;
+      }
+      input[type='text'] {
+        width: 100%;
+        border-radius: 8px;
+        border: 1px solid #ccd5e6;
+        padding: 9px;
+        margin: 4px 0 14px;
+      }
+      input[type='color'] {
+        border: none;
+        background: white;
+        width: 48px;
+        height: 36px;
+      }
+      button {
+        width: 100%;
+        background: #2856da;
+        color: white;
+        padding: 12px;
+        font: inherit;
+        border: none;
+        border-radius: 9px;
+        cursor: pointer;
+        transition: background 0.22s;
+      }
+      button:hover {
+        background: #1741ba;
+      }
+      button:active {
+        transform: translateY(1px);
+      }
+      button:disabled {
+        opacity: 0.6;
+        cursor: wait;
+      }
+      aside {
+        position: sticky;
+        top: 16px;
+      }
+      pre {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        background: #162641;
+        color: white;
+        padding: 16px;
+        border-radius: 10px;
+      }
+      output {
+        display: block;
+        margin-top: 12px;
+        font-size: 14px;
+        color: #435574;
+      }
+      aside a {
+        display: block;
+        margin-top: 12px;
+      }
+      small {
+        color: #516381;
+      }
+      h2 {
+        font-size: 17px;
+        margin: 0 0 10px;
+      }
+      @media (max-width: 680px) {
+        form {
+          grid-template-columns: 1fr;
+        }
+        main,
+        header {
+          padding: 15px;
+        }
+        section,
+        aside {
+          padding: 16px;
+        }
+        nav {
+          gap: 10px;
+          font-size: 14px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <strong>Kivo</strong>
+      <nav>
+        <a href="../">首页</a><a href="../docs/toolkit.html">开发手册</a
+        ><a href="https://github.com/shen-kk/Kivo">GitHub ↗</a>
+      </nav>
+    </header>
+    <main>
+      <h1>创建你的项目</h1>
+      <p>按需选择平台，直接下载可编辑的源码。配置只在本地浏览器中处理。</p>
+      <form>
+        <section>
+          <label for="name">应用名称</label
+          ><input type="text" id="name" value="我的应用" required maxlength="36" />
+          <label for="dir">项目目录</label
+          ><input type="text" id="dir" value="my-app" required pattern="[a-z][a-z0-9\-]{0,48}" />
+          <label
+            >主题色 <input type="color" id="primary" value="#3264ed" /><span id="hex"></span
+          ></label>
+          <fieldset id="apps"><legend>目标平台</legend></fieldset>
+          <fieldset id="plugins"><legend>功能与示例</legend></fieldset>
+        </section>
+        <aside>
+          <h2>安装与启动</h2>
+          <small>解压后使用 Node 24.14+ 和 pnpm 11</small>
+          <pre></pre>
+          <button>下载项目 ZIP</button><output role="status"></output>
+          <a href="./create-kivo-0.1.0.tgz">下载命令行工具</a
+          ><a href="./design.zip">下载 Figma 设计资源</a>
+        </aside>
+      </form>
+    </main>
+    <script type="module" src="./form.mjs"></script>
+  </body>
+</html>

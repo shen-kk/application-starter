@@ -1,4 +1,6 @@
 # 快速开始
+[网页创建项目](https://shen-kk.github.io/Kivo/create/) · [命令行与扩展](./toolkit) · [在线演示](https://shen-kk.github.io/Kivo/admin/overview/?preview=1)
+
 
 [组件总览](./components/) · [富文本](./components/editor) · [文件上传](./components/upload) · [表格示例](./components/table) · [表单校验](./components/form) · [搜索条件](./components/search) · [删除确认](./components/delete)
 

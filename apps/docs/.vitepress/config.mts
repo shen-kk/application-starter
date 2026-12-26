@@ -21,6 +21,7 @@ const components = [
   ['MobileSettings 系统设置', 'mobile'],
 ].map(([text, key]) => ({ text, link: '/components/' + key }))
 export default defineConfig({
+  base: process.env.KIVO_DOCS_BASE || '/',
   ignoreDeadLinks: [/^http:[/][/]localhost:[0-9]+/],
   lang: 'zh-CN',
   title: brand.name === '应用模板' ? '开发手册' : brand.name + ' 开发手册',
@@ -54,6 +55,7 @@ export default defineConfig({
         text: '开始使用',
         items: [
           { text: '快速开始', link: '/' },
+          { text: '脚手架、扩展与 AI', link: '/toolkit' },
           { text: '管理后台与权限', link: '/admin' },
           { text: '生成项目与列表', link: '/lists' },
           { text: '数据源与 Mock', link: '/source' },

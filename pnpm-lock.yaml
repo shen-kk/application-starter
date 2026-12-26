@@ -17,6 +17,9 @@ importers:
       '@vue/compiler-sfc':
         specifier: ^3.5.38
         version: 3.5.48
+      fflate:
+        specifier: 0.8.4
+        version: 0.8.4
       prettier:
         specifier: ^3.6.0
         version: 3.10.3
