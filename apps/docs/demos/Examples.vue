@@ -5,9 +5,10 @@ import '@kit/design/theme.css'
 const params = new URLSearchParams(location.search)
 const name = params.get('demo') || 'controls'
 const dark = ref(params.get('mode') === 'dark')
-const files = import.meta.glob('./*.demo.vue')
+const files = import.meta.glob('../../../packages/pro/examples/*.demo.vue')
 const Example = defineAsyncComponent(
-  files['./' + name + '.demo.vue'] || files['./controls.demo.vue'],
+  files['../../../packages/pro/examples/' + name + '.demo.vue'] ||
+    files['../../../packages/pro/examples/controls.demo.vue'],
 )
 </script>
 <template>

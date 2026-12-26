@@ -142,6 +142,16 @@ function searchByStatus(i: number) {
     <section class="sheet">
       <div class="list-toolbar">
         <h1>{{ schema.title }}</h1>
+        <div class="metrics" aria-label="按状态筛选">
+          <button
+            v-for="(card, i) in cards"
+            :key="card.status"
+            :aria-pressed="query.status === card.status"
+            @click="searchByStatus(i)"
+          >
+            {{ card.label }} <strong>{{ data.counts[i] ?? 0 }}</strong>
+          </button>
+        </div>
         <Button v-if="can('create')" type="primary" @click="open('create')"
           ><Plus :size="16" />新增{{ schema.entity }}</Button
         >
@@ -196,16 +206,6 @@ function searchByStatus(i: number) {
           </button>
         </div>
       </div>
-      <div class="metrics" aria-label="按状态筛选">
-        <button
-          v-for="(card, i) in cards"
-          :key="card.status"
-          :aria-pressed="query.status === card.status"
-          @click="searchByStatus(i)"
-        >
-          {{ card.label }} <strong>{{ data.counts[i] ?? 0 }}</strong>
-        </button>
-      </div>
       <div class="grid-viewport">
         <Spin :spinning="busy">
           <div v-if="error" class="failure">
@@ -217,8 +217,8 @@ function searchByStatus(i: number) {
             auto-resize
             :data="data.items"
             :row-config="{ isHover: true, keyField: 'id' }"
-            :cell-config="{ height: compact ? 48 : 62 }"
-            :header-cell-config="{ height: 44 }"
+            :cell-config="{ height: compact ? 48 : 54 }"
+            :header-cell-config="{ height: 38 }"
             show-overflow="title"
             :tooltip-config="{ mode: 'title' }"
             border="inner"
@@ -276,8 +276,7 @@ function searchByStatus(i: number) {
                     />
                   </div>
                   <div>
-                    <b>{{ row[record.titleKey] || '—' }}</b
-                    ><small>{{ row.name }}</small>
+                    <b>{{ row[record.titleKey] || '—' }}</b><small>{{ row.name }}</small>
                   </div>
                 </button>
                 <button

@@ -5,7 +5,7 @@ const dark = ref(false)
 const radius = ref(12)
 </script>
 <template>
-  <AppProvider :dark="dark" primary="#7354d7" :radius="radius">
+  <AppProvider local :dark="dark" primary="#7354d7" :radius="radius">
     <div class="demo-block">
       <div class="demo-buttons">
         <Switch v-model:checked="dark" />深色模式

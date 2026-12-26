@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "identifier": "dev.example.desktop",
-  "productName": "桌面应用",
+  "identifier": "com.shenkk.kivo",
+  "productName": "Kivo",
   "build": {
     "frontendDist": "../dist",
     "devUrl": "http://localhost:1420",
@@ -9,9 +9,10 @@
     "beforeBuildCommand": "pnpm build"
   },
   "app": {
+    "macOSPrivateApi": true,
     "windows": [
       {
-        "title": "系统设置",
+        "title": "Kivo · 系统设置",
         "width": 1030,
         "height": 720,
         "minWidth": 680,

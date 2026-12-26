@@ -5,7 +5,7 @@
 <Demo name="crop" :height="435" />
 
 ::: details 查看完整示例源码
-<<< @/demos/crop.demo.vue
+<<< @/../../packages/pro/examples/crop.demo.vue
 :::
 
 ## 使用说明

@@ -1,16 +1,20 @@
 <script setup lang="ts">
-import { createPlayer } from './catFrames'
-import sheet from './cat-poses.webp'
-import idleSheet from './cat-hd-0.webp'
-import hideSheet from './cat-hd-1.webp'
-import peekSheet from './cat-hd-2.webp'
-import petSheet from './cat-hd-3.webp'
-import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
+import { createPlayer } from './mascotFrames'
+import sheet from './elephant-poses.webp'
+import idleSheet from './elephant-hd-0.webp'
+import hideSheet from './elephant-hd-1.webp'
+import peekSheet from './elephant-hd-2.webp'
+import petSheet from './elephant-hd-3.webp'
+import { inject, ref, computed, onMounted, onUnmounted, watch } from 'vue'
 import { usePreferences } from './preferences'
-import { PawPrint, Heart, Sparkles } from '@lucide/vue'
-import type { CatPose } from './catPose'
-const props = defineProps<{ compact?: boolean; pose?: CatPose }>()
+import { Hand, Heart, Sparkles } from '@lucide/vue'
+import type { MascotPose } from './mascotPose'
+const props = defineProps<{ compact?: boolean; pose?: MascotPose }>()
 const prefs = usePreferences()
+const accent = inject(
+  'kit-accent',
+  computed(() => prefs.primary),
+)
 const host = ref<HTMLButtonElement>(),
   canvas = ref<HTMLCanvasElement>()
 const mode = ref<'loading' | 'frames' | 'webgl' | 'error'>('loading')
@@ -40,12 +44,11 @@ let fallback = false
 const petting = ref(false)
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const reduceMotion = ref(reduced.matches)
-const light = computed(() => reduceMotion.value || !prefs.animation)
-const paused = light
-const state = computed<CatPose>(() => (petting.value ? 'happy' : (props.pose ?? 'idle')))
+const paused = reduceMotion
+const state = computed<MascotPose>(() => (petting.value ? 'happy' : (props.pose ?? 'idle')))
 const captions = {
   idle: '摸摸我的头',
-  happy: '呼噜噜～',
+  happy: '好开心呀',
   hide: '我把眼睛捂好啦',
   peek: '就看一眼…',
   oops: '再试一次吧',
@@ -100,12 +103,12 @@ function draw(dt: number) {
 let sampleStart = 0,
   frames = 0
 function tick(now: number) {
-  if (props.compact && api) {
+  if (api) {
     if (!sampleStart) sampleStart = now
     else frames++
     const duration = now - sampleStart
     if (duration >= 1500) {
-      const slow = (frames * 1000) / duration < 45
+      const slow = (frames * 1000) / duration < (props.compact ? 45 : 5)
       sampleStart = now
       frames = 0
       if (slow) {
@@ -162,7 +165,7 @@ async function start() {
         if (canvas.value?.getContext('webgl2', { alpha: true, antialias: true })) {
           const { mountScene } = await import('./scene')
           if (!enabled() || !canvas.value || !host.value) return
-          api = mountScene(canvas.value, host.value, !!props.compact, prefs.primary)
+          api = mountScene(canvas.value, host.value, !!props.compact, accent.value)
         }
       } catch {
         api = null
@@ -176,12 +179,14 @@ async function start() {
         try {
           await preload(idleSheet)
           hd.value = true
-          sheets.slice(1).forEach(
-            (url) =>
-              void preload(url).catch(() => {
-                hd.value = false
-              }),
-          )
+          void Promise.all(sheets.slice(1).map(preload)).catch(async () => {
+            try {
+              await preload(sheet)
+              hd.value = false
+            } catch {
+              /* Keep the loaded idle sheet. */
+            }
+          })
         } catch {
           await preload(sheet)
         }
@@ -211,19 +216,14 @@ function invalidateBounds() {
 const resize = new ResizeObserver(() => {
   if (ready.value) sync()
 })
-watch(() => prefs.animation, preferenceChanged)
-watch(
-  () => prefs.primary,
-  () => {
-    stop()
-    void start()
-  },
-)
+
+watch(accent, (color) => api?.setAccent(color))
 onMounted(() => {
   observer.observe(host.value!)
   resize.observe(host.value!)
   reduced.addEventListener('change', preferenceChanged)
   document.addEventListener('visibilitychange', start)
+  window.addEventListener('pageshow', start)
   window.addEventListener('scroll', invalidateBounds, true)
   window.addEventListener('pointermove', point, { passive: true })
 })
@@ -233,6 +233,7 @@ onUnmounted(() => {
   resize.disconnect()
   reduced.removeEventListener('change', preferenceChanged)
   document.removeEventListener('visibilitychange', start)
+  window.removeEventListener('pageshow', start)
   window.removeEventListener('scroll', invalidateBounds, true)
   window.removeEventListener('pointermove', point)
   clearTimeout(timer)
@@ -246,7 +247,7 @@ onUnmounted(() => {
     class="visual"
     :class="{ compact, ready }"
     :disabled="!ready"
-    aria-label="摸摸小猫"
+    aria-label="摸摸小象"
     :data-renderer="paused ? 'paused' : mode"
     :data-pose="state"
     @pointerdown.prevent
@@ -263,12 +264,10 @@ onUnmounted(() => {
         ...sprite,
       }"
     ></div>
-    <img v-if="!ready" class="still-cat" src="./cat-rest.webp" alt="" />
+    <img v-if="!ready" class="still-mascot" src="./elephant-rest.webp" alt="" />
     <Heart v-if="ready && state === 'happy'" class="heart" fill="currentColor" aria-hidden="true" />
     <span v-if="ready && !compact" class="caption"
-      ><component :is="state === 'happy' ? Sparkles : PawPrint" :size="16" />{{
-        captions[state]
-      }}</span
+      ><component :is="state === 'happy' ? Sparkles : Hand" :size="16" />{{ captions[state] }}</span
     >
   </button>
 </template>
@@ -286,6 +285,10 @@ onUnmounted(() => {
   isolation: isolate;
   outline-offset: -4px;
 }
+.still-mascot,
+.frames {
+  filter: var(--elephant-tint, none);
+}
 .frames {
   position: absolute;
 
@@ -301,7 +304,7 @@ onUnmounted(() => {
   inset: 0;
   pointer-events: none;
 }
-.still-cat {
+.still-mascot {
   width: 100%;
   object-fit: contain;
   height: 100%;

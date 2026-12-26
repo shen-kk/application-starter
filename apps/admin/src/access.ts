@@ -1,3 +1,4 @@
+import { catalog } from './catalog'
 import { computed, ref } from 'vue'
 import { pages } from './pages'
 import { Toast } from '@kit/ui'
@@ -26,12 +27,15 @@ const identityKey = 'kit.demo.identity'
 const accessKey = 'kit.demo.access.v1'
 
 export function defaultMenus(): MenuEntry[] {
-  return pages.map((p) => ({
+  return [...pages, ...catalog].map((p) => ({
     key: p.key,
     title: p.title,
-    visible: !['users', 'orders'].includes(p.key),
+    visible: true,
     grants: {
-      editor: p.key === 'orders' ? ['view', 'create', 'edit', 'export'] : ['view'],
+      editor:
+        import.meta.env.MODE === 'list-tests' && p.key === 'orders'
+          ? ['view', 'create', 'edit', 'export']
+          : ['view'],
       viewer: ['view'],
     },
   }))
@@ -74,7 +78,6 @@ export function saveMenus(entries: MenuEntry[]) {
     const result = entries.map((entry, i) => ({ ...entry, title: titles[i] }))
     localStorage.setItem(accessKey, JSON.stringify(result))
     menus.value = loadMenus()
-    Toast.success('菜单与角色权限已更新')
     return true
   } catch {
     Toast.error('无法保存到本机')

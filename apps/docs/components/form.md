@@ -5,7 +5,7 @@
 <Demo name="form" :height="315" />
 
 ::: details 查看完整示例源码
-<<< @/demos/form.demo.vue
+<<< @/../../packages/pro/examples/form.demo.vue
 :::
 
 ## 字段 Field

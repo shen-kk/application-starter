@@ -11,6 +11,8 @@ export const defaults = {
   watermark: false,
   shadow: false,
   animation: true,
+  companion: true,
+  walking: true,
   layout: 'side',
   vision: 'default',
 }

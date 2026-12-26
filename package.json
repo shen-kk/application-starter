@@ -1,5 +1,5 @@
 {
-  "name": "application-starter",
+  "name": "kivo",
   "private": true,
   "packageManager": "pnpm@11.25.0",
   "engines": {
@@ -12,6 +12,7 @@
     "typecheck": "vue-tsc --noEmit",
     "check": "pnpm typecheck && node scripts/check.mjs && node --test tests/*.test.mjs",
     "test": "playwright test",
+    "micro:sync": "node scripts/micro.mjs",
     "generate:page": "node scripts/generate.mjs",
     "brand:sync": "node scripts/brand.mjs",
     "dev:desktop": "pnpm --filter @kit/desktop tauri dev",

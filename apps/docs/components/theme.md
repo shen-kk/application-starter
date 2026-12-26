@@ -5,7 +5,7 @@
 <Demo name="theme" :height="205" />
 
 ::: details 查看完整示例源码
-<<< @/demos/theme.demo.vue
+<<< @/../../packages/pro/examples/theme.demo.vue
 :::
 
 ## 参数

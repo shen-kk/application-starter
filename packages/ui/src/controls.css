@@ -11,9 +11,27 @@
 .kit-modal.ant-modal {
   max-width: calc(100vw - 28px);
   padding-bottom: 0;
+  --room-x: max(0px, 50vw - 50% - 12px);
+  --room-y: max(0px, 50dvh - 50% - 12px);
+  --start-y: max(-56px, -6dvh);
+}
+.ant-modal-centered .kit-modal.ant-modal {
+  translate: clamp(calc(-1 * var(--room-x)), var(--drag-x, 0px), var(--room-x))
+    clamp(calc(-1 * var(--room-y)), var(--drag-y, var(--start-y)), var(--room-y));
+}
+.ant-modal-centered .kit-draggable .ant-modal-header {
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+.kit-draggable .ant-modal-header:active {
+  cursor: grabbing;
 }
 .kit-modal .ant-modal-content {
   padding: 0;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 24px);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   overflow: hidden;
@@ -115,4 +133,11 @@
 }
 :root:not([data-mode='dark']) :is(.kit-upload, .kit-modal, .access) :is(.problem, [role='alert']) {
   color: #b32a3b;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-modal.ant-modal {
+    animation: none !important;
+    transition: none !important;
+  }
 }

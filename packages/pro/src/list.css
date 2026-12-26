@@ -4,15 +4,19 @@
   flex: 1;
   min-width: 0;
   min-height: 0;
-  gap: 14px;
+  gap: 0;
   container-type: inline-size;
+  --gap: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
 }
 .list-frame.expanded {
   position: fixed;
   inset: 0;
   z-index: 30;
-  background: var(--bg);
-  padding: 12px;
+  border-radius: 0;
 }
 .sheet {
   display: flex;
@@ -20,9 +24,7 @@
   flex: 1;
   min-height: 0;
   padding: 0 var(--gap);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  border: 1px solid var(--line);
+
   background: var(--surface);
 }
 .list-toolbar,
@@ -37,7 +39,7 @@
 .list-toolbar {
   flex: none;
   gap: 14px;
-  padding: 16px 0 8px;
+  padding: 8px 0;
 }
 .list-toolbar h1 {
   flex: 1;
@@ -58,7 +60,7 @@
 .metrics button {
   font-size: 0.96em;
   gap: 6px;
-  height: 42px;
+  height: 34px;
   white-space: nowrap;
   color: var(--muted);
   border-bottom: 2px solid transparent;
@@ -106,7 +108,7 @@
   flex: none;
   justify-content: space-between;
   gap: 8px;
-  padding: 14px 0;
+  padding: 8px 0;
   border-top: 1px solid var(--line);
   color: var(--muted);
   font-size: 0.94em;
@@ -144,7 +146,7 @@
   --vxe-ui-layout-background-color: var(--surface);
   --vxe-ui-font-color: var(--ink);
   --vxe-ui-font-size-default: var(--font-size);
-  --vxe-ui-table-row-height-default: 62px;
+  --vxe-ui-table-row-height-default: 54px;
 }
 .sheet .vxe-header--column {
   font-weight: 550;
@@ -218,6 +220,40 @@
   color: var(--bad);
 }
 
+.list-frame > .filterbar {
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  box-shadow: none;
+}
+.gridDemo > .list-frame {
+  border: 0;
+  border-radius: 0;
+}
+@container (min-width: 821px) {
+  .list-toolbar h1 {
+    flex: 0 1 auto;
+    max-width: 30%;
+  }
+  .metrics {
+    flex: 1;
+    min-width: 0;
+    margin-left: 6px;
+    gap: 18px;
+  }
+}
+@container (max-width: 820px) {
+  .list-toolbar {
+    flex-wrap: wrap;
+    row-gap: 4px;
+    padding-bottom: 0;
+  }
+  .metrics {
+    order: 4;
+    flex-basis: 100%;
+    min-width: 0;
+  }
+}
 @container (max-width: 720px) {
   .sheet {
     padding-inline: 12px;
@@ -276,7 +312,7 @@
 }
 @media (max-height: 600px) {
   .list-frame {
-    gap: 6px;
+    gap: 0;
   }
   .list-frame .filterbar {
     max-height: 24dvh;

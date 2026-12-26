@@ -1,10 +1,10 @@
-# 多端应用模板
+# Kivo · 多端应用模板
 
-默认模板只使用通用名称。桌面和移动端各保留一个系统设置页面。仓库使用 pnpm Workspace 管理各端及共享源码，Turborepo 负责构建缓存。
+小象助手名为 Kiki，可通过 `mascotName` 修改。默认名称为 `Kivo`，可在 `project.config.json` 中修改，随后执行 `pnpm brand:sync`。桌面端使用[可折叠侧栏](docs/screenshots/desktop.png)。桌面和手机 App 保留[本地微应用](apps/docs/platforms.md#本地微应用)接入能力，默认清单为空。修改 micro-apps 清单和页面后运行 `pnpm micro:sync`。仓库使用 pnpm Workspace 管理各端及共享源码，Turborepo 负责构建缓存。
 
 ![通用工作台](docs/screenshots/overview.png)
 
-[组件使用说明](#公共组件) · [后台权限](apps/docs/admin.md) · [订单示例截图](docs/screenshots/orders.png) · [富文本截图](docs/screenshots/editor.png) · [生成新项目](apps/docs/lists.md)
+[组件使用说明](#公共组件) · [后台权限](apps/docs/admin.md) · [数据表格](docs/screenshots/table.png) · [菜单与权限](docs/screenshots/access.png) · [偏好设置](docs/screenshots/settings.png) · [富文本截图](docs/screenshots/editor.png) · [生成新项目](apps/docs/lists.md)
 
 ## 启动
 
@@ -15,7 +15,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-选择演示角色后进入 [工作台](http://localhost:5173/#/overview)。用户与订单示例默认停用。以系统管理员进入「系统管理 → 菜单与权限」，启用示例并保存，即可体验两张表的统一交互。默认演示数据保留在当前浏览器，切换左下角身份可以体验按钮权限。演示身份在标签页内刷新后保留，退出登录可清除。详见[管理后台](apps/docs/admin.md)。
+使用本地开发账号 `admin` 和密码 `123456` 登录[工作台](http://localhost:5173/overview)。左侧「组件演示」提供 15 个可操作示例。其他角色与上线要求见[管理后台](apps/docs/admin.md)。
 
 | 应用 | 启动命令 | 本地入口 |
 | --- | --- | --- |
@@ -38,15 +38,15 @@ pnpm generate:page products 商品
 pnpm dev:admin
 ```
 
-访问 [商品管理](http://localhost:5173/#/products)。目标目录须为新目录，使用其他项目时先停止已占用的 5173 服务。应用参数可从 admin、website、desktop、mobile、mock、docs 中选择，省略时选择全部。生成器复制所选应用及依赖的公共源码，跳过构建产物、node_modules 和本地环境文件。生成后请保留新项目自己的 pnpm-lock.yaml。
+访问 [商品管理](http://localhost:5173/products)。目标目录须为新目录，使用其他项目时先停止已占用的 5173 服务。应用参数可从 admin、website、desktop、mobile、mock、docs 中选择，省略时选择全部。生成器复制所选应用及依赖的公共源码，跳过构建产物、node_modules 和本地环境文件。生成后请保留新项目自己的 pnpm-lock.yaml。
 
-更换产品名和主色请编辑 [project.config.json](project.config.json)，执行 `pnpm brand:sync` 并重启服务。应用标识与品牌名独立，发布前请替换 dev.example.desktop 和各平台 AppID。图标源文件见 apps/desktop/logo.svg 和 packages/design/src/index.ts。
+更换产品名和主色请编辑 [project.config.json](project.config.json)，执行 `pnpm brand:sync` 并重启服务。应用标识与品牌名独立，发布前请替换 com.shenkk.kivo 和各平台 AppID。图标源文件见 apps/desktop/logo.svg 和 packages/design/src/index.ts。
 
 ## 组件与交互
 
 运行 `pnpm dev:docs` 后打开 [组件总览](http://localhost:5174/components/)。文档自带 15 个交互示例和完整源码，可独立运行。搜索面板与表格分离，设置字段 `searchable: true` 即可加入展开区。表头和分页固定，数据行在剩余区域滚动。
 
-- 列表配置放在 [views](apps/admin/src/views)，不写模板或 CSS。路由和菜单自动注册。`pnpm check` 会拒绝标准列表引入第三方 UI、加载样式及执行渲染代码。状态页签、筛选和编辑表单共用一个状态字典。默认首页为通用工作台。用户与订单示例默认停用，可通过系统管理中的菜单与权限启用。
+- 列表配置放在 [views](apps/admin/src/views)，不写模板或 CSS。路由和菜单自动注册。`pnpm check` 会拒绝标准列表引入第三方 UI、加载样式及执行渲染代码。状态页签、筛选和编辑表单共用一个状态字典。默认首页为通用工作台。新页面会自动注册到应用页面分组。
 - [ListPage](packages/pro/src/ListPage.vue) 集中管理状态页签、搜索、列、分页、导出和空状态。[useList](packages/pro/src/useList.ts) 处理请求取消、分页、筛选与删除回退。[SchemaForm](packages/pro/src/SchemaForm.vue) 按字段生成表单。
 - 修改 [主题变量](packages/design/src/theme.css) 与 [主题适配](packages/ui/src/AppProvider.vue) 控制 Web 的公共外观。设置面板支持导入导出 JSON、布局、明暗模式、主题色、圆角、字号、阴影、水印、动效和视觉辅助。
 - 在 [插件入口](apps/admin/src/plugins/index.ts) 注册表格操作。项目配置里的 plugins.exportCsv 控制当前页导出。按钮权限只用于前端演示。

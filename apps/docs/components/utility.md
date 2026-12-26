@@ -5,7 +5,7 @@
 <Demo name="utility" :height="330" />
 
 ::: details 查看完整示例源码
-<<< @/demos/utility.demo.vue
+<<< @/../../packages/pro/examples/utility.demo.vue
 :::
 
 ## 组件参数

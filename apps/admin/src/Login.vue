@@ -1,33 +1,22 @@
 <script setup lang="ts">
 import { computed, onUnmounted, ref } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
-import {
-  ArrowRight,
-  ShieldCheck,
-  SquarePen,
-  Eye,
-  EyeOff,
-  LockKeyhole,
-  UserRound,
-  PawPrint,
-} from '@lucide/vue'
+import { ArrowRight, Eye, EyeOff, LockKeyhole, UserRound } from '@lucide/vue'
 import Scene from './Scene.vue'
-import type { CatPose } from './catPose'
-import { Button, Input } from '@kit/ui'
+import type { MascotPose } from './mascotPose'
+import { Button, Input, Logo } from '@kit/ui'
 import { brand } from '@kit/design'
 import { profiles, setIdentity, permitted, landing } from './access'
-const selected = ref(0)
-const icons = [ShieldCheck, SquarePen, Eye]
+const account = ref('')
 const route = useRoute()
 const router = useRouter()
-const sample = '123456'
-const password = ref(sample)
+const password = ref('')
 const error = ref('')
 const focused = ref(false)
 const revealed = ref(false)
 const curious = ref(false)
 const startled = ref(false)
-const pose = computed<CatPose>(() =>
+const pose = computed<MascotPose>(() =>
   startled.value
     ? 'oops'
     : revealed.value
@@ -54,15 +43,6 @@ function react() {
     hideTimer = window.setTimeout(() => (curious.value = false), 1050)
   }, 1800)
 }
-function reset() {
-  revealed.value = false
-  password.value = sample
-  react()
-}
-function choose(index: number) {
-  selected.value = index
-  reset()
-}
 function typePassword(value: string) {
   password.value = value
   react()
@@ -80,17 +60,25 @@ function blur() {
   clearPeek()
 }
 function login() {
-  if (password.value !== sample) {
+  const user = profiles.find((p) => p.id === account.value.trim())
+  if (!user || password.value !== '123456') {
     clearPeek()
-    error.value = '演示密码为 123456，请重新输入'
+    error.value =
+      !account.value.trim() || !password.value ? '请输入账号和密码' : '账号或密码错误，请重新输入'
     startled.value = true
     clearTimeout(errorTimer)
     errorTimer = window.setTimeout(() => (startled.value = false), 900)
     return
   }
-  setIdentity(profiles[selected.value])
+  setIdentity(user)
   const target = route.query.redirect
-  router.replace(typeof target === 'string' && permitted(target) ? target : landing())
+  router.replace(
+    typeof target === 'string' &&
+      /^\/[\w-]+(?:[?#]|$)/.test(target) &&
+      permitted(router.resolve(target).path)
+      ? target
+      : landing(),
+  )
 }
 onUnmounted(() => {
   clearPeek()
@@ -106,39 +94,27 @@ onUnmounted(() => {
       <Scene :pose="pose" />
     </div>
     <main>
-      <form @submit.prevent="login" autocomplete="off">
+      <form @submit.prevent="login">
         <div class="context">
-          <span></span>{{ brand.name === '应用模板' ? brand.adminTitle : brand.name }}
+          <Logo />{{ brand.name === '应用模板' ? brand.adminTitle : brand.name }}
         </div>
         <h1>登录工作空间</h1>
-        <p>选择演示身份，体验不同角色的菜单与操作权限。</p>
-        <div class="profiles" role="group" aria-label="演示身份">
-          <button
-            type="button"
-            v-for="(p, i) in profiles"
-            :key="p.id"
-            :aria-pressed="selected === i"
-            @click="choose(i)"
-          >
-            <component :is="icons[i]" :size="17" />{{ p.role }}
-          </button>
-        </div>
-        <label for="account">演示账号</label>
-        <Input id="account" size="large" :value="profiles[selected].name" readonly>
-          <template #prefix><UserRound :size="17" /></template>
-          <template #suffix
-            ><span class="account-id">{{ profiles[selected].id }}</span></template
-          >
-        </Input>
-        <div class="password-label">
-          <label for="demo-password">演示密码</label>
-          <button type="button" @click="reset">填入示例密码</button>
-        </div>
+        <label for="account">账号</label>
         <Input
-          id="demo-password"
+          id="account"
+          size="large"
+          v-model:value="account"
+          autocomplete="username"
+          placeholder="请输入账号"
+          @input="error = ''"
+          ><template #prefix><UserRound :size="17" /></template
+        ></Input>
+        <label for="password">密码</label>
+        <Input
+          id="password"
+          autocomplete="current-password"
           size="large"
           :type="revealed ? 'text' : 'password'"
-          autocomplete="off"
           :value="password"
           :status="error ? 'error' : undefined"
           :aria-invalid="!!error"
@@ -146,7 +122,7 @@ onUnmounted(() => {
           @update:value="typePassword"
           @focus="focusPassword"
           @blur="blur"
-          placeholder="请输入演示密码"
+          placeholder="请输入密码"
         >
           <template #prefix><LockKeyhole :size="17" /></template>
           <template #suffix>
@@ -161,11 +137,8 @@ onUnmounted(() => {
             </button>
           </template>
         </Input>
-        <small id="password-tip" :class="{ error }" aria-live="polite">{{
-          error || '仅供本地演示，密码为 123456'
-        }}</small>
+        <small id="password-tip" :class="{ error }" aria-live="polite">{{ error }}</small>
         <Button html-type="submit" type="primary" block>登录<ArrowRight :size="17" /></Button>
-        <div class="note"><PawPrint :size="15" />演示身份仅在当前标签页有效</div>
       </form>
     </main>
   </div>
@@ -293,10 +266,7 @@ form {
   width: min(396px, 100%);
   min-width: 0;
 }
-.context,
-.profiles button,
-.password-label,
-.note {
+.context {
   display: flex;
   align-items: center;
 }
@@ -307,12 +277,6 @@ form {
   gap: 9px;
   color: var(--primary);
 }
-.context span {
-  height: 15px;
-  width: 4px;
-  border-radius: 3px;
-  background: currentColor;
-}
 h1 {
   font-size: 32px;
   font-weight: 690;
@@ -320,45 +284,10 @@ h1 {
   margin: 0 0 10px;
   line-height: 1.35;
 }
-p,
-small,
-.note,
-.account-id {
-  color: var(--muted);
-}
-.profiles {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 7px;
-  margin: 30px 0 26px;
-}
-.profiles button {
-  justify-content: center;
-  gap: 6px;
-  min-height: 43px;
-  border: 1px solid var(--line);
-  border-radius: calc(var(--radius) * 0.72);
-  font-size: 13px;
-  color: var(--muted);
-}
-.profiles button[aria-pressed='true'],
-.profiles button:hover {
-  border-color: var(--primary);
-  background: color-mix(in srgb, var(--primary) 6%, var(--surface));
-  color: var(--primary);
-  font-weight: 550;
-}
 label {
   font-weight: 550;
   display: block;
-}
-.password-label {
-  justify-content: space-between;
-  margin-top: 20px;
-}
-.password-label button {
-  color: var(--primary);
-  font-size: 13px;
+  margin-top: 24px;
 }
 form :deep(.ant-input-affix-wrapper) {
   margin-top: 8px;
@@ -381,9 +310,6 @@ form :deep(.ant-input-prefix) {
 .show:hover {
   color: var(--primary);
 }
-.account-id {
-  font-size: 13px;
-}
 small {
   display: block;
   font-size: 13px;
@@ -396,12 +322,6 @@ form > .ant-btn {
   height: 46px;
   margin-top: 25px;
   font-size: 16px;
-}
-.note {
-  gap: 7px;
-  justify-content: center;
-  font-size: 13px;
-  margin-top: 23px;
 }
 @media (max-width: 850px) {
   .login {
@@ -426,27 +346,8 @@ form > .ant-btn {
   h1 {
     font-size: 26px;
   }
-  .profiles {
-    margin: 18px 0;
-    gap: 5px;
-  }
-  .profiles button {
-    font-size: 12px;
-    gap: 4px;
-  }
-  .password-label {
-    margin-top: 13px;
-  }
-  .note {
-    margin-top: 15px;
-  }
   form > .ant-btn {
     margin-top: 18px;
-  }
-}
-@media (max-width: 370px) {
-  .profiles svg {
-    display: none;
   }
 }
 </style>

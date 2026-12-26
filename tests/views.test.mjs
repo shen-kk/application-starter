@@ -33,7 +33,7 @@ test('裁剪后的后台仍可生成并检查商品页，支持自定义数据�
 
 test('标准列表拒绝手写模板、直接引用组件或样式、隐式执行渲染代码和路由冲突', () => {
   const file = 'users.ts'
-  const code = readFileSync('apps/admin/src/views/users.ts', 'utf8')
+  const code = readFileSync('apps/admin/test-fixtures/users.ts', 'utf8')
   assert.throws(() => checkView('users.vue', '<template><table /></template>'), /仅接收/)
   assert.throws(() => checkView('overview.ts', code), /保留/)
   assert.throws(() => checkView('orders.ts', code), /文件名/)

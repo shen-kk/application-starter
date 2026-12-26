@@ -5,8 +5,8 @@
 <Demo name="upload" :height="490" />
 
 ::: details 查看完整示例源码
-<<< @/demos/upload.demo.vue
-<<< @/demos/useDemoUpload.ts
+<<< @/../../packages/pro/examples/upload.demo.vue
+<<< @/../../packages/pro/examples/useDemoUpload.ts
 :::
 
 ## 上传接口

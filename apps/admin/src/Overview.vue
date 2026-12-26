@@ -8,6 +8,7 @@ import {
   ArrowUpRight,
   Table2,
 } from '@lucide/vue'
+import { demoFor } from './catalog'
 import { admin, identity, visibleMenus } from './access'
 import { usePreferences } from './preferences'
 import { palette } from '@kit/design'
@@ -73,11 +74,16 @@ const date = new Intl.DateTimeFormat('zh-CN', {
       /></a>
     </div>
     <template v-if="visibleMenus.length">
-      <h2>应用页面</h2>
+      <h2>{{ visibleMenus.every((item) => demoFor(item.key)) ? '组件演示' : '应用页面' }}</h2>
       <div class="actions">
         <RouterLink v-for="item in visibleMenus" :key="item.key" :to="'/' + item.key"
-          ><Table2 />
-          <div>{{ item.title }}</div>
+          ><component :is="demoFor(item.key)?.icon ?? Table2" />
+          <div>
+            {{ item.title }}
+            <p v-if="demoFor(item.key)">
+              {{ Object.values(demoFor(item.key)!.examples).slice(0, 2).join('、') }}
+            </p>
+          </div>
           <ArrowUpRight
         /></RouterLink>
       </div>
@@ -180,7 +186,7 @@ h1 {
 h2 {
   font-size: 17px;
   font-weight: 600;
-  margin: 24px 0 16px;
+  margin: 16px 0 10px;
 }
 p {
   display: flex;
@@ -193,11 +199,11 @@ p {
 .actions {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 218px), 1fr));
-  gap: 16px;
+  gap: 10px;
 }
 .actions > * {
   text-align: left;
-  padding: 22px 16px;
+  padding: 15px 14px;
   gap: 13px;
   font-weight: 600;
   font-size: 15px;
@@ -245,7 +251,7 @@ p {
   position: relative;
   display: grid;
   grid-template-columns: auto 1fr;
-  gap: 16px;
+  gap: 10px;
   padding: 20px;
 }
 .actions svg:last-child {
@@ -269,11 +275,11 @@ p {
   box-shadow: 0 6px 16px color-mix(in srgb, var(--primary) 9%, transparent);
 }
 .appearance {
-  margin-top: 24px;
+  margin-top: 12px;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 20px 24px 24px;
+  padding: 14px 16px;
 }
 .appearance-title,
 .appearance button,
@@ -297,7 +303,7 @@ p {
   display: flex;
   flex-wrap: wrap;
   gap: 24px 40px;
-  margin-top: 20px;
+  margin-top: 12px;
 }
 .controls > div {
   flex: 1;
@@ -374,7 +380,7 @@ i.top {
     padding: 16px;
   }
   .controls {
-    gap: 16px;
+    gap: 10px;
   }
   .colors {
     gap: 8px;

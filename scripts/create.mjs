@@ -22,6 +22,7 @@ const excluded = new Set([
   '.idea',
   '.hbuilderx',
   'test-results',
+  'test-fixtures',
 ])
 const filter = (path) =>
   !excluded.has(basename(path)) &&
@@ -65,6 +66,7 @@ export function createProject(destination, name, requested = apps) {
     if (apps.includes(target) && !selected.has(target)) delete scripts[key]
   }
   if (!selected.has('admin')) delete scripts['generate:page']
+  if (!selected.has('desktop') && !selected.has('mobile')) delete scripts['micro:sync']
   const first = apps.find((k) => selected.has(k) && k !== 'mobile')
   if (!first) delete scripts['dev:all']
   scripts.dev = first
@@ -85,6 +87,7 @@ export function createProject(destination, name, requested = apps) {
     '.prettierrc.json',
     '.prettierignore',
     'scripts/check.mjs',
+    ...(scripts['micro:sync'] ? ['scripts/micro.mjs', 'micro-apps'] : []),
     'scripts/brand.mjs',
     'scripts/types.d.ts',
     ...(selected.has('admin') ? ['scripts/generate.mjs', 'scripts/views.mjs'] : []),

@@ -5,7 +5,7 @@
 <Demo name="excel" :height="455" />
 
 ::: details 查看完整示例源码
-<<< @/demos/excel.demo.vue
+<<< @/../../packages/pro/examples/excel.demo.vue
 :::
 
 ## 使用说明

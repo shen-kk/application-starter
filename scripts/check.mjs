@@ -2,6 +2,10 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs'
 import { parse, compileScript, compileTemplate } from '@vue/compiler-sfc'
 
 const read = (f) => readFileSync(f, 'utf8')
+if (existsSync('micro-apps/manifest.json')) {
+  const { execFileSync } = await import('node:child_process')
+  execFileSync(process.execPath, ['scripts/micro.mjs', '--check'])
+}
 const views = 'apps/admin/src/views'
 if (existsSync(views)) {
   const { checkViews } = await import('./views.mjs')

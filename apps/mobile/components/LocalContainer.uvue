@@ -1,0 +1,117 @@
+<script setup lang="ts">
+import { computed, ref, onMounted, onUnmounted, watch } from 'vue'
+import { localApps } from '../localApps'
+import type { Settings } from '../settings'
+import { primary } from '../brand'
+const props = defineProps<{ settings: Settings; active: string }>()
+defineEmits<{ close: [] }>()
+const current = ref('')
+const app = computed(() => localApps.find((item) => item.id === current.value))
+const state = ref('loading')
+const attempt = ref(0)
+let timer: ReturnType<typeof setTimeout> | undefined
+let warm: ReturnType<typeof setTimeout> | undefined
+const url = computed(
+  () =>
+    '/hybrid/html/local/' +
+    current.value +
+    '/index.html?dark=' +
+    (props.settings.dark ? '1' : '0') +
+    '&large=' +
+    (props.settings.large ? '1' : '0') +
+    '&accent=' +
+    encodeURIComponent(primary) +
+    '&v=' +
+    encodeURIComponent(app.value?.version || '') +
+    '&attempt=' +
+    attempt.value,
+)
+function finish(status: string) {
+  clearTimeout(timer)
+  state.value = status
+}
+function retry() {
+  finish('loading')
+  attempt.value++
+}
+watch(url, () => {
+  finish('loading')
+  if (current.value) timer = setTimeout(() => finish('error'), 8000)
+})
+watch(
+  () => props.active,
+  (id) => {
+    if (id && localApps.some((a) => a.id === id)) current.value = id
+    else if (!app.value?.keepAlive) current.value = ''
+  },
+)
+onMounted(() => {
+  const first = localApps.find((item) => item.preload)
+  if (first)
+    warm = setTimeout(() => {
+      if (!current.value) current.value = first.id
+    }, 450)
+})
+onUnmounted(() => {
+  clearTimeout(warm)
+  clearTimeout(timer)
+})
+</script>
+<template>
+  <view
+    v-if="app"
+    v-show="active !== ''"
+    class="container"
+    :style="{ backgroundColor: settings.dark ? '#10141e' : '#f5f7fb' }"
+  >
+    <view class="toolbar">
+      <wd-button text="返回" variant="plain" @click="$emit('close')" />
+      <text :style="{ color: settings.dark ? '#edf2fc' : '#1b263b' }">{{ app.name }}</text>
+    </view>
+    <!-- #ifdef APP -->
+    <view v-if="state === 'error'" class="message">
+      <text :style="{ color: settings.dark ? '#edf2fc' : '#1b263b' }">应用未能打开</text>
+      <wd-button text="重新打开" @click="retry" />
+    </view>
+    <view v-else class="content">
+      <view
+        v-if="state === 'loading'"
+        class="progress"
+        :style="{ backgroundColor: primary }"
+      ></view>
+      <web-view
+        :key="url"
+        class="content"
+        :src="url"
+        @load="finish('ready')"
+        @error="finish('error')"
+      />
+    </view>
+    <!-- #endif -->
+  </view>
+</template>
+<style>
+.container,
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.toolbar {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 10px 14px;
+  gap: 14px;
+}
+.message {
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.progress {
+  height: 2px;
+  width: 55%;
+}
+</style>

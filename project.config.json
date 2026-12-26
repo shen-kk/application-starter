@@ -1,5 +1,6 @@
 {
-  "name": "应用模板",
+  "name": "Kivo",
+  "mascotName": "Kiki",
   "primary": "#3264ed",
   "adminTitle": "管理后台",
   "desktopTitle": "系统设置",

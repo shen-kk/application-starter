@@ -26,7 +26,7 @@
 
 |需要修改|入口|影响|
 |---|---|---|
-|订单有哪些列|`apps/admin/src/views/orders.ts`|仅订单|
+|商品有哪些列|`apps/admin/src/views/products.ts`（生成后）|仅商品|
 |全部列表的查询与翻页|`packages/pro/src/useList.ts`|所有标准列表|
 |输入校验、错误提示|`packages/pro/src/SchemaForm.vue`|列表编辑器及直接调用的表单|
 |弹窗底栏和通用控件|`packages/ui/src`|Admin 与桌面应用|

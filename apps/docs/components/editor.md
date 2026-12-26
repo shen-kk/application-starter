@@ -5,8 +5,8 @@
 <Demo name="editor" :height="570" />
 
 ::: details 查看完整示例源码
-<<< @/demos/editor.demo.vue
-<<< @/demos/useDemoUpload.ts
+<<< @/../../packages/pro/examples/editor.demo.vue
+<<< @/../../packages/pro/examples/useDemoUpload.ts
 :::
 
 ## 接入

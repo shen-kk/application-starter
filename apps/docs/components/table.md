@@ -5,7 +5,7 @@
 <Demo name="table" :height="670" />
 
 ::: details 查看完整示例源码
-<<< @/demos/table.demo.vue
+<<< @/../../packages/pro/examples/table.demo.vue
 :::
 
 ## 业务配置
@@ -34,7 +34,7 @@ record: {
 
 ## 组件接口
 
-`@kit/pro/ListPage` 接收 `schema` 和布尔值 `compact`。点击密度按钮触发 `density`，外层更新偏好，所有页面随之切换。紧凑行高 48px，默认 62px。表格按 `schema.key` 保存列顺序和显隐。切换不同 schema 时要用不同的 Vue key。
+`@kit/pro/ListPage` 接收 `schema` 和布尔值 `compact`。点击密度按钮触发 `density`，外层更新偏好，所有页面随之切换。紧凑行高 48px，默认 54px。表格按 `schema.key` 保存列顺序和显隐。切换不同 schema 时要用不同的 Vue key。
 
 ## 高度与行为
 

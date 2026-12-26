@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { provide, ref } from 'vue'
+import { provide } from 'vue'
 import ListPage from '@kit/pro/ListPage'
 import { defineListPage, tablePolicy } from '@kit/pro'
 import { search, save, type Item } from '@kit/data'
-const compact = ref(false)
+const compact = defineModel<boolean>('compact', { default: false })
 const statuses = ['在售', '下架']
 let rows: Item[] = Array.from({ length: 13 }, (_, i) => ({
   id: String(i),

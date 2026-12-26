@@ -5,7 +5,7 @@
 <Demo name="organize" :height="590" />
 
 ::: details 查看完整示例源码
-<<< @/demos/organize.demo.vue
+<<< @/../../packages/pro/examples/organize.demo.vue
 :::
 
 ## 使用说明

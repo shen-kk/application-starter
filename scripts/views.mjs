@@ -9,6 +9,7 @@ export function checkView(entry, code) {
   }
   if (
     !/^[a-z][a-z0-9-]*\.ts$/.test(entry) ||
+    entry.startsWith('demo-') ||
     ['overview.ts', 'login.ts', 'access.ts'].includes(entry)
   )
     fail('标准列表仅接收 .ts 配置，overview、login 和 access 为系统保留')
@@ -91,7 +92,7 @@ export function checkView(entry, code) {
 }
 export function checkViews(dir) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
-    if (entry.name === '.DS_Store') continue
+    if (entry.name === '.DS_Store' || entry.name === '.gitkeep') continue
     if (!entry.isFile()) throw Error('标准列表目录仅接受配置文件 ' + entry.name)
     checkView(entry.name, readFileSync(join(dir, entry.name), 'utf8'))
   }

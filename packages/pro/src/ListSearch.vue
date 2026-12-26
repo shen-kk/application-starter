@@ -81,7 +81,7 @@ const options = (values: string[]) => values.map((value) => ({ label: value, val
   border-radius: var(--radius);
   box-shadow: var(--shadow);
   border: 1px solid var(--line);
-  padding: 18px var(--gap);
+  padding: 10px var(--gap);
   max-height: min(40dvh, 300px);
   overflow: auto;
 }
@@ -89,13 +89,13 @@ const options = (values: string[]) => values.map((value) => ({ label: value, val
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(220px, 0.9fr);
   align-items: center;
-  gap: 14px 24px;
+  gap: 10px 16px;
 }
 .search-field {
   display: grid;
-  grid-template-columns: 5em minmax(0, 1fr);
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
-  gap: 12px;
+  gap: 8px;
 }
 .search-field label {
   text-align: right;

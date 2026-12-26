@@ -5,6 +5,7 @@ export function generate(key, entity, root = process.cwd()) {
   if (
     !/^[a-z][a-z0-9-]*$/.test(key || '') ||
     ['overview', 'login', 'access', 'users', 'orders'].includes(key) ||
+    key.startsWith("demo-") ||
     !entity?.trim()
   )
     throw Error('用法：pnpm generate:page products 商品（英文标识须唯一）')

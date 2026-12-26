@@ -12,6 +12,10 @@ export const defaults = {
   large: false,
   compact: false,
   hints: true,
+  companion: true,
+  walking: true,
+  pinned: true,
+  desktopPet: true,
 }
 export const storageKey = 'kit.desktop.preferences.v1'
 
@@ -24,6 +28,10 @@ export function readPreferences() {
       large: p.large === true,
       compact: p.compact === true,
       hints: p.hints !== false,
+      companion: p.companion !== false,
+      walking: p.walking !== false,
+      pinned: p.pinned !== false,
+      desktopPet: p.desktopPet !== false,
     }
   } catch {
     return { ...defaults }

@@ -1,4 +1,4 @@
-import type { CatPose } from './catPose'
+import type { MascotPose } from './mascotPose'
 
 // The sheet has eight columns. Keep the current pose when reversing a gesture.
 export function createPlayer() {
@@ -7,7 +7,7 @@ export function createPlayer() {
     idle = 0,
     look = 0,
     previousX = 0.36
-  return (dt: number, x: number, pose: CatPose) => {
+  return (dt: number, x: number, pose: MascotPose) => {
     elapsed += dt
     idle += dt
     look = x !== previousX ? 0.65 : Math.max(0, look - dt)

@@ -5,7 +5,7 @@
 <Demo name="conditional" :height="330" />
 
 ::: details 查看完整示例源码
-<<< @/demos/conditional.demo.vue
+<<< @/../../packages/pro/examples/conditional.demo.vue
 :::
 
 ## 使用说明

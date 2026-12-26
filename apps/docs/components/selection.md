@@ -5,7 +5,7 @@
 <Demo name="selection" :height="390" />
 
 ::: details 查看完整示例源码
-<<< @/demos/selection.demo.vue
+<<< @/../../packages/pro/examples/selection.demo.vue
 :::
 
 ## 使用说明

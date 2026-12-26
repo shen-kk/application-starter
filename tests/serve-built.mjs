@@ -22,7 +22,9 @@ for (const [app, port] of [
     try {
       const url = new URL(req.url, 'http://127.0.0.1')
       const name = decodeURIComponent(url.pathname).replace(/\/$/, '/index.html')
-      const file = resolve(dir, '.' + name)
+      const route =
+        app === 'admin' && !extname(url.pathname) && req.headers.accept?.includes('text/html')
+      const file = resolve(dir, route ? 'index.html' : '.' + name)
       if (!file.startsWith(dir + sep)) throw Error('invalid path')
       const body = await readFile(file)
       res

@@ -1,0 +1,57 @@
+<script setup lang="ts">
+import { name, primary } from '../brand'
+defineProps<{ dark: boolean; leaving: boolean }>()
+</script>
+<template>
+  <view
+    class="launch-screen"
+    :style="{ backgroundColor: dark ? '#10141e' : '#f4f6fa', opacity: leaving ? 0 : 1 }"
+  >
+    <image class="launch-icon" src="/static/launch.png" mode="aspectFit" />
+    <text class="launch-name" :style="{ color: dark ? '#edf2fc' : '#1b263b' }">{{ name }}</text>
+    <view class="launch-status">
+      <wd-loading type="dots" :color="primary" />
+      <text class="launch-label" :style="{ color: dark ? '#afbbcd' : '#53627b' }">正在启动</text>
+    </view>
+  </view>
+</template>
+<style>
+.launch-screen {
+  position: fixed;
+  z-index: 100;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 64px;
+  transition-property: opacity;
+  transition-duration: 240ms;
+  transition-timing-function: ease-out;
+}
+.launch-icon {
+  width: 96px;
+  height: 96px;
+}
+.launch-name {
+  font-size: 23px;
+  font-weight: bold;
+  margin-top: 14px;
+  text-align: center;
+  padding: 0 24px;
+}
+.launch-status {
+  position: absolute;
+  bottom: 12%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.launch-label {
+  margin-top: 10px;
+  font-size: 13px;
+}
+</style>

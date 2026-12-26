@@ -1,67 +1,221 @@
 @import 'tailwindcss';
 @import '@kit/design/theme.css';
+
+.desktop-shell {
+  display: flex;
+  height: 100dvh;
+  overflow: hidden;
+  --wash: color-mix(in srgb, var(--primary) 11%, var(--surface));
+  --accent-ink: color-mix(in srgb, var(--primary) 80%, var(--ink));
+}
+:root[data-mode='dark'] .desktop-shell {
+  --accent-ink: color-mix(in srgb, var(--primary) 54%, white);
+  --wash: color-mix(in srgb, var(--primary) 22%, var(--surface));
+}
+aside {
+  width: 208px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 12px 12px;
+  background: linear-gradient(
+    165deg,
+    color-mix(in srgb, var(--primary) 5%, var(--surface)),
+    var(--surface) 50%,
+    color-mix(in srgb, var(--primary) 6%, var(--surface))
+  );
+  border-right: 1px solid var(--line);
+}
+.identity,
+.nav-item,
 .desktop-bar,
-.desktop-bar div,
 .desktop-bar span,
-.heading,
 .setting-row,
 .colors,
 .mode-title {
   display: flex;
   align-items: center;
 }
-.desktop-bar,
-.heading,
+.identity {
+  height: 72px;
+  gap: 10px;
+  padding: 0 10px;
+  font-size: 17px;
+  flex: none;
+}
+.identity img {
+  flex: none;
+}
+.identity b,
+.nav-item span,
+.desktop-bar h1 {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+nav {
+  flex: 1;
+  overflow: auto;
+  min-height: 0;
+  padding: 3px;
+  margin: 0 -3px;
+}
+.nav-item {
+  width: 100%;
+  height: 40px;
+  gap: 11px;
+  text-align: left;
+  color: var(--muted);
+  padding: 0 12px;
+  border-radius: 10px;
+  margin-bottom: 4px;
+  font-weight: 500;
+}
+.nav-item small {
+  margin-left: auto;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.nav-item:hover,
+.rail-toggle:hover {
+  background: var(--wash);
+  color: var(--ink);
+}
+.nav-item[aria-current] {
+  color: var(--accent-ink);
+  background: var(--wash);
+  font-weight: 650;
+}
+.nav-item[aria-current] svg {
+  stroke-width: 2.35;
+}
+.nav-item:active,
+.rail-toggle:active {
+  transform: scale(0.97);
+}
+.local-menu h2 {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 22px 12px 8px;
+}
+.meadow {
+  position: relative;
+  height: 80px;
+  flex: none;
+  margin-bottom: 10px;
+  background: radial-gradient(
+    ellipse 65% 12% at 50% 94%,
+    color-mix(in srgb, var(--primary) 14%, transparent),
+    transparent
+  );
+}
+.about {
+  flex: none;
+  margin: 0;
+}
+.collapsed aside {
+  width: 66px;
+  padding-inline: 10px;
+}
+.collapsed :is(.identity b, .nav-item span, .nav-item small, .local-menu h2) {
+  display: none;
+}
+.collapsed :is(.identity, .nav-item) {
+  justify-content: center;
+  padding: 0;
+}
+.workspace {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: color-mix(in srgb, var(--surface) 47%, var(--bg));
+}
+.desktop-bar {
+  background: var(--surface);
+  height: 60px;
+  flex: none;
+  border-bottom: 1px solid var(--line);
+  padding: 0 24px 0 16px;
+  gap: 12px;
+}
+.rail-toggle {
+  color: var(--muted);
+  border-radius: 8px;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.desktop-bar h1 {
+  font-size: 17px;
+  font-weight: 650;
+  margin-right: auto;
+}
+.desktop-bar span[role='status'] {
+  gap: 5px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.desktop-bar span[role='status'] svg {
+  color: var(--good);
+}
+.desktop-bar .failed[role='status'],
+.desktop-bar .failed[role='status'] svg {
+  color: var(--bad);
+}
+main {
+  overflow: auto;
+  flex: 1;
+  padding: 0 clamp(18px, 3vw, 36px) 26px;
+}
+main > section,
+main > h2 {
+  max-width: 850px;
+  margin-inline: auto;
+}
+.about-card {
+  display: grid;
+  place-items: center;
+  margin-top: 30px;
+  padding-block: 44px !important;
+}
+.about-card img {
+  width: 64px;
+  height: 64px;
+}
+.about-card p {
+  color: var(--muted);
+}
 .setting-row {
   justify-content: space-between;
 }
-.desktop-bar {
-  height: 60px;
-  background: var(--surface);
-  border-bottom: 1px solid var(--line);
-  padding: 0 30px;
-  gap: 15px;
+@media (prefers-reduced-motion: no-preference) {
+  aside {
+    transition: width 0.22s ease;
+  }
+  .nav-item,
+  .rail-toggle {
+    transition:
+      background 0.2s,
+      color 0.2s,
+      transform 0.2s;
+  }
 }
-.desktop-bar div {
-  gap: 9px;
-  font-size: 19px;
-  min-width: 0;
-}
-.desktop-bar b {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.desktop-bar span {
-  font-size: 13px;
-  color: var(--muted);
-  gap: 6px;
-  flex-shrink: 0;
-}
-.desktop-bar span svg {
-  color: var(--good);
-}
-.desktop-bar .failed,
-.desktop-bar .failed svg {
-  color: var(--bad);
-}
-.desktop-bar button {
-  color: var(--primary);
-}
-main {
-  max-width: 772px;
-  padding: 26px 26px 32px;
-  margin: 0 auto;
-}
-h1 {
-  font-weight: 650;
-  font-size: 24px;
-  letter-spacing: -0.5px;
+@media (max-width: 800px) {
+  .desktop-bar span[role='status']:not(.failed) {
+    display: none;
+  }
+  aside {
+    width: 185px;
+  }
 }
 h2 {
   font-size: 1em;
   font-weight: 600;
-  margin: 21px 2px 9px;
+  margin-block: 22px 10px;
 }
 .settings-card {
   background: var(--surface);
@@ -140,7 +294,7 @@ h2 {
 }
 .mode-options button:hover,
 .mode-options button[aria-pressed='true'] {
-  color: var(--primary);
+  color: var(--accent-ink);
 }
 .selected {
   position: absolute;
@@ -203,12 +357,12 @@ h2 {
 .compact .mode-options {
   padding-block: 13px;
 }
-@media (max-width: 580px) {
+@media (max-width: 800px) {
   .desktop-bar {
     padding: 0 16px;
   }
   main {
-    padding: 20px 15px;
+    padding: 0 15px 20px;
   }
   .settings-card {
     padding-inline: 15px;
@@ -231,4 +385,24 @@ h2 {
   .colors {
     gap: 9px;
   }
+}
+.placement {
+  display: flex;
+  background: var(--bg);
+  border-radius: 10px;
+  padding: 3px;
+}
+.placement button {
+  padding: 5px 12px;
+  border-radius: 8px;
+  color: var(--muted);
+}
+.placement button[aria-pressed='true'] {
+  color: var(--accent-ink);
+  background: var(--surface);
+  box-shadow: 0 1px 5px #0a14311f;
+  font-weight: 600;
+}
+.placement button:hover {
+  color: var(--accent-ink);
 }

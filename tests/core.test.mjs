@@ -50,7 +50,7 @@ test('按端裁剪，品牌传递，拒绝覆盖已有工程', () => {
       'packages/pro',
       'packages/design',
       'packages/data',
-      'apps/admin/src/views/users.ts',
+      'apps/admin/src/views',
     ])
       assert.ok(existsSync(file(p)))
     for (const p of [

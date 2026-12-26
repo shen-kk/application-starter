@@ -15,8 +15,6 @@ import {
   LayoutDashboard,
   ShieldCheck,
   LogOut,
-  Users,
-  ShoppingBag,
   Sun,
   Moon,
   Settings2,
@@ -24,6 +22,8 @@ import {
   PanelLeftOpen,
   ChevronRight,
   ChevronDown,
+  CornerDownLeft,
+  SearchX,
   FolderOpen,
   Search,
   X,
@@ -34,14 +34,25 @@ import {
   Minimize,
   Menu,
 } from '@lucide/vue'
+import { demoFor, Blocks } from './catalog'
 import { identity, profiles, admin, visibleMenus, permitted, setIdentity } from './access'
-import { AppProvider, Logo, Modal, Input, Popover } from '@kit/ui'
+import { ElephantCompanion, Toast, AppProvider, Logo, Modal, Input, Popover } from '@kit/ui'
 import { brand } from '@kit/design'
 import { listStates, type ListState } from '@kit/pro'
 import { usePreferences } from './preferences'
 const appName = brand.name === '应用模板' ? brand.adminTitle : brand.name
 const Settings = defineAsyncComponent(() => import('./Settings.vue'))
 const prefs = usePreferences()
+const assistant = ref<{ notify: (message: string) => boolean }>()
+function saved() {
+  const text = '菜单与角色权限已更新'
+  if (!assistant.value?.notify(text)) Toast.success(text)
+}
+function connectionChanged(event: Event) {
+  if (route.path === '/login') return
+  const text = event.type === 'offline' ? '网络连接已断开，请检查网络' : '网络连接已恢复'
+  if (!assistant.value?.notify(text)) Toast.info(text)
+}
 prefs.$subscribe((_, v) => localStorage.setItem('kit.prefs', JSON.stringify(v)))
 watchEffect(() => {
   document.documentElement.dataset.vision = prefs.vision
@@ -65,11 +76,15 @@ const links = computed(() => [
   ...visibleMenus.value.map((p) => ({
     key: p.key,
     title: p.title,
-    icon: p.key === 'users' ? Users : p.key === 'orders' ? ShoppingBag : Table2,
+    icon: demoFor(p.key)?.icon ?? Table2,
   })),
   ...(admin.value ? [{ key: 'access', title: '菜单与权限', icon: ShieldCheck }] : []),
 ])
-const isList = computed(() => visibleMenus.value.some((p) => '/' + p.key === route.path))
+const isList = computed(() =>
+  visibleMenus.value.some((p) => !demoFor(p.key) && '/' + p.key === route.path),
+)
+const tableView = computed(() => isList.value || route.path === '/demo-data')
+const dock = ref<HTMLElement>()
 const current = computed(
   () => links.value.find((n) => route.path === '/' + n.key) ?? links.value[0],
 )
@@ -79,7 +94,15 @@ const groups = computed(() =>
       key: 'pages',
       title: '应用页面',
       icon: FolderOpen,
-      items: links.value.filter((n) => n.key !== 'overview' && n.key !== 'access'),
+      items: links.value.filter(
+        (n) => n.key !== 'overview' && n.key !== 'access' && !demoFor(n.key),
+      ),
+    },
+    {
+      key: 'examples',
+      title: '组件演示',
+      icon: Blocks,
+      items: links.value.filter((n) => demoFor(n.key)),
     },
     {
       key: 'system',
@@ -105,6 +128,7 @@ const quickInput = ref<{ focus: () => void }>()
 const cursor = ref(0)
 watch(term, () => {
   cursor.value = 0
+  document.getElementById('finder-list')?.scrollTo(0, 0)
 })
 function moveCursor(step: number) {
   if (!filtered.value.length) return
@@ -114,11 +138,31 @@ function moveCursor(step: number) {
   )
 }
 
-const filtered = computed(() =>
-  links.value.filter(
-    (n) => n.title.includes(term.value.trim()) || n.key.includes(term.value.trim().toLowerCase()),
-  ),
-)
+const filtered = computed(() => {
+  const q = term.value.trim().toLowerCase()
+  const items = links.value.map((n) => ({ ...n, to: '/' + n.key, caption: '/' + n.key }))
+  if (!q) return items
+  return items.flatMap((item) => {
+    const group = demoFor(item.key)
+    const examples = Object.entries(group?.examples ?? {})
+      .filter(
+        ([id, label]) =>
+          id.includes(q) ||
+          label.toLowerCase().includes(q) ||
+          (item.to + '?example=' + id).toLowerCase().includes(q),
+      )
+      .map(([id, label]) => ({
+        ...item,
+        key: item.key + '/' + id,
+        title: label,
+        caption: item.title,
+        to: item.to + '?example=' + id,
+      }))
+    return item.title.toLowerCase().includes(q) || item.to.toLowerCase().includes(q)
+      ? [item, ...examples]
+      : examples
+  })
+})
 watch(
   () => route.path,
   (_, previous) => {
@@ -166,20 +210,9 @@ function showSettings() {
   settings.value = true
   mobile.value = false
 }
-function selectProfile(p: (typeof profiles)[number]) {
-  if (profile.value.id !== p.id) {
-    sessions.clear()
-    setIdentity(p)
-    tabs.value = ['overview']
-    if (permitted(route.path) && route.path !== '/overview') tabs.value.push(route.path.slice(1))
-    if (!permitted(route.path)) router.replace('/overview')
-  }
-  choosing.value = false
-  mobile.value = false
-}
 function jumpToResult() {
   if (filtered.value[cursor.value]) {
-    router.push('/' + filtered.value[cursor.value].key)
+    router.push(filtered.value[cursor.value].to)
     quick.value = false
   }
 }
@@ -206,11 +239,15 @@ function syncFull() {
   fullscreen.value = !!document.fullscreenElement
 }
 onMounted(() => {
+  window.addEventListener('online', connectionChanged)
+  window.addEventListener('offline', connectionChanged)
   query.addEventListener('change', setSystem)
   window.addEventListener('keydown', key)
   document.addEventListener('fullscreenchange', syncFull)
 })
 onUnmounted(() => {
+  window.removeEventListener('online', connectionChanged)
+  window.removeEventListener('offline', connectionChanged)
   query.removeEventListener('change', setSystem)
   window.removeEventListener('keydown', key)
   document.removeEventListener('fullscreenchange', syncFull)
@@ -279,23 +316,20 @@ const docs =
             </div>
           </div>
         </nav>
+        <div v-if="tableView && prefs.companion" ref="dock" class="assistant-dock"></div>
         <div class="profile">
-          <Popover v-model:open="choosing" trigger="click" title="切换演示角色" placement="topLeft">
+          <Popover
+            v-model:open="choosing"
+            trigger="click"
+            :title="profile.name"
+            placement="topLeft"
+          >
             <template #content>
-              <button
-                v-for="p in profiles"
-                :key="p.role"
-                class="role-option"
-                :aria-pressed="profile.role === p.role"
-                @click="selectProfile(p)"
-              >
-                {{ p.name }} · {{ p.role }}
-              </button>
               <button class="role-option logout" @click="signOut">
                 <LogOut :size="15" />退出登录
               </button>
             </template>
-            <button class="identity" title="切换演示角色">
+            <button class="identity" title="账户信息">
               <i>{{ profile.name[0] }}</i><span
                 >{{ profile.name }}<small>{{ profile.role }}</small></span
               >
@@ -320,7 +354,9 @@ const docs =
                 ? '首页'
                 : current.key === 'access'
                   ? '系统管理'
-                  : '应用页面'
+                  : demoFor(current.key)
+                    ? '组件演示'
+                    : '应用页面'
             }}</span><ChevronRight class="crumb" :size="14" /><span>{{ current.title }}</span>
           </div>
           <div class="flex items-center gap-2">
@@ -357,39 +393,82 @@ const docs =
               v-bind="
                 current.key === 'overview'
                   ? { onSettings: showSettings, onSearch: showQuick, docs }
-                  : !isList
-                    ? {}
-                    : { compact: prefs.compact, onDensity: () => (prefs.compact = !prefs.compact) }
+                  : current.key === 'access'
+                    ? { onSaved: saved }
+                    : !isList
+                      ? {}
+                      : {
+                          compact: prefs.compact,
+                          onDensity: () => (prefs.compact = !prefs.compact),
+                        }
               "
           /></RouterView>
         </main>
       </div>
+      <ElephantCompanion
+        v-if="prefs.companion && route.path !== '/overview' && !mobile"
+        :key="tableView ? 'docked' : 'free'"
+        :dock="tableView ? dock : undefined"
+        ref="assistant"
+        v-model:walking="prefs.walking"
+        @close="prefs.companion = false"
+      />
       <div v-if="prefs.watermark" class="watermark">
         <span v-for="i in 48" :key="i">{{ appName }} · {{ profile.name }}</span>
       </div>
     </div>
     <Settings v-if="settings" v-model="settings" />
-    <Modal v-model:open="quick" :footer="null" title="搜索页面" :width="440"
-      ><Input
-        ref="quickInput"
-        v-model:value="term"
-        autofocus
-        placeholder="输入页面名称或路径"
-        aria-label="搜索页面"
-        @keydown.down.prevent="moveCursor(1)"
-        @keydown.up.prevent="moveCursor(-1)"
-        @pressEnter="jumpToResult"
-      />
-      <div class="results">
+    <Modal v-model:open="quick" class="page-finder" :width="540">
+      <template #title>
+        <div class="finder-input">
+          <Search :size="20" aria-hidden="true" />
+          <Input
+            ref="quickInput"
+            v-model:value="term"
+            autofocus
+            allow-clear
+            :bordered="false"
+            placeholder="输入页面名称或路径"
+            aria-label="搜索页面"
+            aria-controls="finder-list"
+            role="combobox"
+            aria-expanded="true"
+            :aria-activedescendant="filtered.length ? 'finder-' + cursor : undefined"
+            @keydown.down.prevent="moveCursor(1)"
+            @keydown.up.prevent="moveCursor(-1)"
+            @pressEnter="jumpToResult"
+          />
+        </div>
+      </template>
+      <div class="finder-label" aria-live="polite">
+        {{ term.trim() ? '搜索结果' : '可访问页面' }}<span>{{ filtered.length }}</span>
+      </div>
+      <div class="results" id="finder-list" role="listbox" aria-label="页面">
         <RouterLink
           v-for="(n, index) in filtered"
-          :class="{ highlight: cursor === index }"
           :key="n.key"
-          :to="'/' + n.key"
+          :id="'finder-' + index"
+          :to="n.to"
+          role="option"
+          :aria-selected="cursor === index"
+          :class="{ highlight: cursor === index }"
+          @mousemove="cursor = index"
+          @focus="cursor = index"
           @click="quick = false"
-          ><component :is="n.icon" :size="16" />{{ n.title }}<small>/{{ n.key }}</small></RouterLink
-        ><span v-if="!filtered.length">没有匹配的页面</span>
-      </div></Modal
-    >
+        >
+          <span class="finder-icon"><component :is="n.icon" :size="16" /></span>
+          <b>{{ n.title }}</b><small>{{ n.caption }}</small>
+          <CornerDownLeft v-if="cursor === index" :size="15" aria-hidden="true" />
+        </RouterLink>
+      </div>
+      <div v-if="!filtered.length" class="finder-empty">
+        <SearchX :size="24" />没有匹配的页面<button @click="showQuick">清空搜索</button>
+      </div>
+      <template #footer
+        ><div class="finder-keys">
+          <kbd>↑</kbd><kbd>↓</kbd> 选择 <kbd>Enter</kbd> 打开 <kbd>Esc</kbd> 关闭
+        </div></template
+      >
+    </Modal>
   </AppProvider>
 </template>

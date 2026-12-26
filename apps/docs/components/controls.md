@@ -5,7 +5,7 @@
 <Demo name="controls" :height="285" />
 
 ::: details 查看完整示例源码
-<<< @/demos/controls.demo.vue
+<<< @/../../packages/pro/examples/controls.demo.vue
 :::
 
 ## 常用绑定

@@ -1,5 +1,7 @@
 <script setup lang="ts">
-import { ref, watch } from 'vue'
+import { onReady } from '@dcloudio/uni-app'
+import LaunchScreen from '../../components/LaunchScreen.uvue'
+import { ref, watch, onUnmounted } from 'vue'
 import MobileSettings from '../../components/MobileSettings.uvue'
 import { defaults, decodeSettings, storageKey } from '../../settings'
 
@@ -10,8 +12,32 @@ function readSettings() {
     return { ...defaults }
   }
 }
+// #ifdef APP
+import { onBackPress } from '@dcloudio/uni-app'
+// #endif
+const active = ref('')
+function openLocal(id: string) {
+  active.value = id
+}
+// #ifdef APP
+onBackPress(() => {
+  if (!active.value) return false
+  openLocal('')
+  return true
+})
+// #endif
 const settings = ref(readSettings())
 const failed = ref(false)
+const launching = ref(true)
+const leaving = ref(false)
+let fadeTimer = 0
+onReady(() => {
+  leaving.value = true
+  fadeTimer = setTimeout(() => {
+    launching.value = false
+  }, 240)
+})
+onUnmounted(() => clearTimeout(fadeTimer))
 watch(
   settings,
   (value) => {
@@ -37,5 +63,12 @@ function reset() {
 }
 </script>
 <template>
-  <MobileSettings v-model:settings="settings" :failed="failed" @reset="reset" />
+  <MobileSettings
+    :active="active"
+    @open="openLocal"
+    v-model:settings="settings"
+    :failed="failed"
+    @reset="reset"
+  />
+  <LaunchScreen v-if="launching" :dark="settings.dark" :leaving="leaving" />
 </template>

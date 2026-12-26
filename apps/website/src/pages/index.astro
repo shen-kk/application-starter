@@ -1,4 +1,5 @@
 ---
+import elephant from '../../../../packages/design/src/elephant.svg?url'
 import {brand} from '@kit/design'
 import Preview from '../Preview.vue'
 import '../style.css'
@@ -7,10 +8,10 @@ const admin=import.meta.env.PUBLIC_ADMIN_URL||(brand.apps.includes('admin')?'htt
 ---
 <!doctype html>
 <html lang="zh-CN" style={'--primary:'+brand.primary}>
-<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width"/><title>{brand.name} · 多端应用开发模板</title><meta name="description" content="从统一设计到可复用页面，为官网、后台、桌面和移动应用提供开发起点。"/></head>
+<head><link rel="icon" href={elephant}/><meta charset="utf-8"/><meta name="viewport" content="width=device-width"/><title>{brand.name} · 多端应用开发模板</title><meta name="description" content="从统一设计到可复用页面，为官网、后台、桌面和移动应用提供开发起点。"/></head>
 <body>
 <header class="flex items-center justify-between">
-<div class="flex items-center gap-2 font-bold text-2xl">{brand.name}</div>
+<div class="flex items-center gap-2 font-bold text-2xl"><img src={elephant} width="32" height="32" alt=""/>{brand.name}</div>
 <nav class="flex items-center gap-7">{docs && <a href={docs}>开发文档</a>}{admin && <a href={admin}>进入控制台 ↗</a>}</nav>
 </header>
 <main>

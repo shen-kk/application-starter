@@ -25,3 +25,4 @@ export { default as Transfer } from 'ant-design-vue/es/transfer'
 export { default as SortableList } from './SortableList.vue'
 export { default as ImageCrop } from './ImageCrop.vue'
 export { exportXlsx, importXlsx, type SheetColumn, type SheetRow } from './workbook'
+export const ElephantCompanion = defineAsyncComponent(() => import('./ElephantCompanion.vue'))

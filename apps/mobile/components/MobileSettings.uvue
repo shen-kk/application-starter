@@ -1,8 +1,10 @@
 <script setup lang="ts">
+import { localApps } from '../localApps'
+import LocalContainer from './LocalContainer.uvue'
 import { primary } from '../brand'
 import { options, type Settings } from '../settings'
-const props = defineProps<{ failed: boolean; settings: Settings }>()
-const emit = defineEmits<{ reset: []; 'update:settings': [value: Settings] }>()
+const props = defineProps<{ active: string; failed: boolean; settings: Settings }>()
+const emit = defineEmits<{ open: [id: string]; reset: []; 'update:settings': [value: Settings] }>()
 function change(key: keyof Settings, value: boolean | string | number) {
   const next = { ...props.settings }
   next[key] = value === true
@@ -15,7 +17,9 @@ function change(key: keyof Settings, value: boolean | string | number) {
     :theme-vars="{ primary6: primary }"
     custom-style="flex:1;"
   >
+    <LocalContainer :active="active" :settings="settings" @close="$emit('open', '')" />
     <scroll-view
+      v-show="active === ''"
       direction="vertical"
       scroll-y
       class="page"
@@ -25,9 +29,9 @@ function change(key: keyof Settings, value: boolean | string | number) {
         <text class="title" :style="{ color: settings.dark ? '#edf2fc' : '#1b263b' }"
           >界面偏好</text
         >
-        <text class="caption" :style="{ color: settings.dark ? '#afbbcd' : '#63718a' }"
-          >{{ failed ? '保存失败，请检查本机存储' : '自动保存至本机' }}</text
-        >
+        <text class="caption" :style="{ color: settings.dark ? '#afbbcd' : '#63718a' }">{{
+          failed ? '保存失败，请检查本机存储' : '自动保存至本机'
+        }}</text>
         <view class="card" :style="{ backgroundColor: settings.dark ? '#191f2c' : '#ffffff' }">
           <view
             v-for="(option, index) in options"
@@ -65,12 +69,20 @@ function change(key: keyof Settings, value: boolean | string | number) {
             />
           </view>
         </view>
+        <!-- #ifdef APP -->
+        <view v-for="item in localApps" :key="item.id" class="entry">
+          <wd-button :text="item.name" block @click="$emit('open', item.id)" />
+        </view>
+        <!-- #endif -->
         <wd-button text="恢复默认设置" variant="plain" block @click="$emit('reset')" />
       </view>
     </scroll-view>
   </wd-config-provider>
 </template>
 <style>
+.entry {
+  margin-bottom: 12px;
+}
 .page {
   flex: 1;
 }

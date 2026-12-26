@@ -5,7 +5,7 @@
 <Demo name="search" :height="340" />
 
 ::: details 查看完整示例源码
-<<< @/demos/search.demo.vue
+<<< @/../../packages/pro/examples/search.demo.vue
 :::
 
 ## 参数和事件

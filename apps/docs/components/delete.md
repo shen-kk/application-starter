@@ -5,7 +5,7 @@
 <Demo name="delete" :height="300" />
 
 ::: details 查看完整示例源码
-<<< @/demos/delete.demo.vue
+<<< @/../../packages/pro/examples/delete.demo.vue
 :::
 
 ## 接口
